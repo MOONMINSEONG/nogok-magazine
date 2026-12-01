@@ -106,7 +106,7 @@ const ARTICLES = [
     products: ["gondre", "seungma"],
     body: [
       { type: "p", text: "노곡면 산자락에는 봄마다 곤드레와 눈개승마가 올라와요. 데쳐서 무치고, 밥에 얹고, 그렇게 반찬으로만 먹기엔 아까웠어요. 그래서 매일 먹는 면에 담았습니다." },
-      { type: "img", src: "images/articles/why-namul-field.jpg", caption: "봄, 노곡면 산자락의 곤드레와 눈개승마" },
+      { type: "img", src: "images/articles/field.jpg", caption: "산 아래 펼쳐진 산나물 밭" },
       { type: "h", text: "색 — 회색 냉면 옆에 두면 바로 보여요" },
       { type: "p", text: "곤드레면은 은은한 쑥빛 초록, 눈개승마면은 그보다 짙은 녹갈색이에요. 흔히 보던 회색 냉면과 나란히 두면 한눈에 구분돼요." },
       { type: "h", text: "향 — 육수를 부어도 남아요" },
@@ -140,7 +140,11 @@ const ARTICLES = [
           }
         ]
       },
-      { type: "summary", lines: ["반찬으로만 먹기 아까운 산나물을 면에 담았다.", "곤드레는 쑥빛에 순한 풀향, 눈개승마는 녹갈색에 고소한 감칠맛.", "나물 섬유질 덕분에 부드럽게 씹히는 결이 생긴다."] }
+      { type: "summary", lines: ["반찬으로만 먹기 아까운 산나물을 면에 담았다.", "곤드레는 쑥빛에 순한 풀향, 눈개승마는 녹갈색에 고소한 감칠맛.", "나물 섬유질 덕분에 부드럽게 씹히는 결이 생긴다."] },
+      { type: "sources", items: [
+        "비교 카드 곤드레 사진: Hyeon-Jeong Suk, CC BY 2.0 · Wikimedia Commons \"Gondre.jpg\" (정사각형으로 잘라 사용)",
+        "비교 카드 눈개승마 사진: Qwert1234, CC BY-SA 3.0 · Wikimedia Commons \"Aruncus dioicus var. kamtschaticus 2.JPG\" (정사각형으로 잘라 사용, 같은 라이선스)"
+      ] }
     ]
   },
 
@@ -162,7 +166,7 @@ const ARTICLES = [
     productsTitle: "이 면 먹어보기",
     body: [
       { type: "p", text: "냉면 육수가 똑 떨어진 날, 진간장 한 병이면 충분해요. 달고 짜고 새콤한 간장 육수는 곤드레면의 풀향과 잘 어울려요." },
-      { type: "img", src: "images/articles/soy-broth-bowl.jpg", caption: "간장 육수를 부은 곤드레면 한 그릇" },
+      { type: "img", src: "images/articles/soy-broth-bowl.jpg", caption: "참고 사진: 일반 물냉면 한 그릇 (사진: lazy fri13th, CC BY 2.0 · Wikimedia Commons)" },
       {
         type: "recipe",
         title: "간장 육수 곤드레면",
@@ -224,7 +228,7 @@ const ARTICLES = [
       { type: "h", text: "몸 — 나물 한 줌, 고명 세 가지" },
       { type: "p", text: "곤드레는 식이섬유와 무기질이 들어 있는 산나물로 알려져 있고, 곤드레의 일반성분과 무기질 함량을 분석한 연구도 있어요(Lee 외, 2014). 노곡의 곤드레면에는 이 곤드레가 들어가요." },
       { type: "p", text: "여기에 채 썬 오이, 삶은 달걀 반 개, 새콤한 무절임을 올려 보세요. 채소와 단백질 고명이 더해지면 면만 먹을 때보다 한 그릇이 든든해져요." },
-      { type: "img", src: "images/articles/wellbeing-toppings.jpg", caption: "오이, 삶은 달걀, 무절임 고명" },
+      { type: "img", src: "images/articles/wellbeing-toppings.jpg", caption: "오이, 삶은 달걀, 무절임 고명을 올린 물냉면 (참고 사진: chomjong, CC BY 2.0 · Wikimedia Commons)" },
       { type: "h", text: "알고 먹기 — 육수는 면을 적실 만큼만" },
       { type: "p", text: "음식 웰빙 연구에서는 **푸드 리터러시**도 중요하게 봐요. 영양 정보를 아는 데서 그치지 않고, 그 정보를 실제 식사 선택에 쓰는 힘이에요." },
       { type: "p", text: "냉면에서 꼭 알아 둘 정보는 나트륨이에요. 한국소비자원이 시판 간편식 냉면 10개 제품을 조사했더니 물냉면 1인분의 나트륨은 평균 1,999mg이었고, 그중 평균 83%가 육수에서 나왔어요. WHO는 성인 하루 나트륨 섭취를 2,000mg 미만으로 권고해요." },
