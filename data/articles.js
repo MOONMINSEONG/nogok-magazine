@@ -166,7 +166,7 @@ const ARTICLES = [
     productsTitle: "이 면 먹어보기",
     body: [
       { type: "p", text: "냉면 육수가 똑 떨어진 날, 진간장 한 병이면 충분해요. 달고 짜고 새콤한 간장 육수는 곤드레면의 풀향과 잘 어울려요." },
-      { type: "img", src: "images/articles/soy-broth-bowl.jpg", caption: "참고 사진: 일반 물냉면 한 그릇 (사진: lazy fri13th, CC BY 2.0 · Wikimedia Commons)" },
+      { type: "img", src: "images/articles/soy-broth-bowl.jpg", caption: "참고 사진: 맑은 간장 국물에 담은 국수 한 그릇 (사진: 毒島みるく, CC0 · Wikimedia Commons)" },
       {
         type: "recipe",
         title: "간장 육수 곤드레면",
