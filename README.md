@@ -334,22 +334,23 @@ VOL.03 커버 "노곡 밭에서, 삼척 곤드레 한 바퀴."예요. 노곡면 
 
 ## 10-1. 이미지 교체 목록 (새 글·인트로)
 
-지금은 회색 박스(파일 이름 표시)로 보여요. **같은 이름으로 넣으면 바로 바뀌어요.**
+✅ 표시가 없는 칸은 아직 회색 박스(파일 이름 표시)로 보여요. **같은 이름으로 넣으면 바로 바뀌어요.**
+A~E 썸네일 5장은 기존 `cover-*.jpg`와 같은 일러스트 스타일로 만들어 넣었어요 (정사각형 1200 × 1200).
 
 | 파일 | 쓰는 곳 | 추천 |
 |---|---|---|
 | `images/intro-door.jpg` | 인트로 닫힌 대문 (가운데 기준으로 좌우 반씩 문짝) | 가로 1920 × 1080, 닫힌 시골집 나무 대문 또는 한옥 문살 |
-| `images/articles/why-namul.jpg` | A 카드 썸네일 · 상세 커버 | 1:1, 1200 × 1200 |
+| `images/articles/why-namul.jpg` | A 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
 | `images/articles/why-namul-field.jpg` | A 본문: 산자락의 곤드레·눈개승마 | 가로 1600 |
 | `images/articles/flip-gondre.jpg` | A 비교 카드 앞면: 곤드레면 | 1:1 |
 | `images/articles/flip-seungma.jpg` | A 비교 카드 앞면: 눈개승마면 | 1:1 |
-| `images/articles/soy-broth-gondre.jpg` | B 카드 썸네일 · 상세 커버 | 1:1 |
+| `images/articles/soy-broth-gondre.jpg` | B 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
 | `images/articles/soy-broth-bowl.jpg` | B 본문: 간장 육수 곤드레면 한 그릇 | 가로 1600 |
-| `images/articles/wellbeing-bowl.jpg` | C 카드 썸네일 · 상세 커버 | 1:1 |
+| `images/articles/wellbeing-bowl.jpg` | C 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
 | `images/articles/wellbeing-toppings.jpg` | C 본문: 오이·삶은 달걀·무절임 고명 | 가로 1600 |
-| `images/articles/slurp-in-one.jpg` | D 카드 썸네일 · 상세 커버 | 1:1 |
+| `images/articles/slurp-in-one.jpg` | D 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
 | `images/articles/slurp-lift.jpg` | D 본문: 면을 들어 올린 사진 (1/3 점선이 위에 그려져요) | 세로 3:4, 위=입 / 아래=그릇 |
-| `images/articles/bowl-after-bowl.jpg` | E 카드 썸네일 · 상세 커버 (유튜버 사진 ✕) | 1:1 |
+| `images/articles/bowl-after-bowl.jpg` | E 카드 썸네일 · 상세 커버 (유튜버 사진 ✕) | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
 
 - 기존 글의 썸네일은 4:5 세로였는데, 메인 카드가 **정사각형**이라 가운데 기준으로 위아래가 조금 잘려요.
 - 상세 페이지 왼쪽 큰 사진은 여전히 4:5예요 (`cover`가 비어 있으면 `thumbnail`을 같이 써요).
