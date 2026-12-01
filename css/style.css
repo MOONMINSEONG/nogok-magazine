@@ -262,44 +262,6 @@ body[data-page="index"] { background: var(--sprout); }
 .ecard__date { font-size: 14px; font-weight: 700; }
 .ecard .avatar { width: 40px; height: 40px; font-size: 14px; }
 
-/* 첫 화면 인트로: 닫힌 한옥 문 → 똑, 똑. → 문이 열리며 형광 연두로 */
-.intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: var(--paper); transition: background-color 0.9s ease, opacity 0.45s ease 0.95s; }
-.intro.is-open { background: var(--sprout); opacity: 0; pointer-events: none; }
-.intro__door { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1); }
-.intro__door--l { left: 0; }
-.intro__door--r { right: 0; }
-.intro.is-open .intro__door--l { transform: translateX(-100%); }
-.intro.is-open .intro__door--r { transform: translateX(100%); }
-/* 사진이 없으면: 창호지 위 나무 문살 */
-.intro__leaf {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 200%;
-  background:
-    var(--door, none) center / cover no-repeat,
-    repeating-linear-gradient(0deg, transparent 0 64px, #5a3a1f 64px 72px),
-    repeating-linear-gradient(90deg, transparent 0 64px, #5a3a1f 64px 72px),
-    #efe6cf;
-}
-.intro__door--l .intro__leaf { left: 0; }
-.intro__door--r .intro__leaf { right: 0; }
-.intro__door::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 clamp(12px, 1.8vw, 26px) #4a2f18; pointer-events: none; }
-.intro.has-photo .intro__door::after { box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.35); }
-.intro.is-shake .intro__leaf { animation: knock 0.22s ease; }
-@keyframes knock { 30% { transform: translateX(-5px); } 65% { transform: translateX(4px); } }
-.intro__knock { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: var(--pad); text-align: center; transition: opacity 0.25s ease; }
-.intro__title { padding: 0.08em 0.32em 0.14em; background: var(--ink); color: var(--sprout); font-family: var(--display); font-size: clamp(44px, 9vw, 128px); font-weight: 900; line-height: 1; letter-spacing: -0.06em; }
-.intro__sub { padding: 6px 14px; background: var(--paper); font-size: clamp(16px, 1.8vw, 22px); font-weight: 800; }
-.intro__hint { margin-top: 8px; padding: 4px 10px; background: rgba(23, 25, 22, 0.75); color: var(--paper); font-size: 13px; font-weight: 600; }
-.intro.is-knocking .intro__knock { opacity: 0; pointer-events: none; }
-.intro__knocks { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 0.3em; pointer-events: none; font-size: clamp(72px, 15vw, 220px); font-weight: 900; letter-spacing: -0.06em; color: var(--sprout); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
-.intro__knocks span { opacity: 0; transform: scale(1.4); transition: opacity 0.18s ease, transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1); }
-.intro__knocks span.is-on { opacity: 1; transform: none; }
-.intro.is-open .intro__knocks, .intro.is-open .intro__skip { opacity: 0; transition: opacity 0.3s ease; }
-.intro__skip { position: absolute; right: var(--pad); bottom: 28px; z-index: 4; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper); font-size: 14px; font-weight: 800; }
-.intro__skip:hover { background: var(--sprout); }
-
 /* MORE STORIES 카드 */
 /* 패널 속 카드 (모든 카드 같은 규격) */
 .pcard { display: flex; flex-direction: column; min-width: 0; }
@@ -949,7 +911,9 @@ a.pg:hover { background: rgba(23, 25, 22, 0.07); }
 .b-video__frame--empty span { font-size: 13px; }
 .b-video figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 
-.b-stack { display: grid; grid-template-columns: 180px 1fr; gap: 0 32px; margin-top: 2.6em !important; }
+.b-stack { margin-top: 2.6em !important; }
+/* 그릇 탑은 단계 목록(.b-stack__body) 안에서만 따라오고, 아래 마무리 카드와 겹치지 않아요 */
+.b-stack__body { display: grid; grid-template-columns: 180px 1fr; gap: 0 32px; }
 .b-stack__stage { position: sticky; top: calc(var(--bar-h) + 24px); align-self: start; text-align: center; }
 .b-stack__bowls { display: flex; flex-direction: column-reverse; align-items: center; min-height: 200px; }
 .b-stack__bowl { width: 112px; margin-top: -6px; color: var(--ink); opacity: 0; transform: translateY(-36px); transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
@@ -962,7 +926,7 @@ a.pg:hover { background: rgba(23, 25, 22, 0.07); }
 .b-stack__no { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--sprout); font-size: 13px; font-weight: 850; }
 .b-stack__step h3 { margin-top: 10px; font-size: 23px; font-weight: 850; letter-spacing: -0.04em; line-height: 1.35; }
 .b-stack__step p { margin-top: 8px; font-size: 16.5px; line-height: 1.8; }
-.b-stack__end { grid-column: 1 / -1; margin-top: 24px; padding: 34px 30px; border-radius: 20px; background: var(--ink); color: var(--paper); }
+.b-stack__end { margin-top: 24px; padding: 34px 30px; border-radius: 20px; background: var(--ink); color: var(--paper); }
 .b-stack__end h3 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 900; letter-spacing: -0.055em; }
 .b-stack__end p { margin-top: 8px; font-size: 16px; color: #c9ccc3; }
 .b-stack__end .btn { margin-top: 20px; }
@@ -1033,7 +997,7 @@ a.pg:hover { background: rgba(23, 25, 22, 0.07); }
   .b-recipe__tip { margin: 0 20px; }
   .b-recipe__source { padding: 14px 20px 18px; }
   .b-stretch__text { left: 20px; }
-  .b-stack { grid-template-columns: 1fr; }
+  .b-stack__body { grid-template-columns: 1fr; }
   .b-stack__stage { top: var(--bar-h); z-index: 2; display: flex; align-items: center; gap: 12px; padding: 10px 0; background: var(--paper); border-bottom: 1px solid var(--ink); text-align: left; }
   .b-stack__bowls { flex-direction: row; min-height: 30px; }
   .b-stack__bowl { width: 40px; margin: 0 2px 0 0; transform: translateY(-12px); }

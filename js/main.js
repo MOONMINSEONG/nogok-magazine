@@ -255,72 +255,11 @@
         `<div class="cat-head__row"><nav class="chips" aria-label="${c ? "카테고리" : "코너"}">${chip("index.html", "매거진 홈", false)}${chips}</nav>` +
         `<span class="cat-head__count">${list.length} STORIES</span></div></header>`;
     } else {
-      const it = CFG.intro || {};
-      html += `<header class="masthead"><h1 class="masthead__title">${esc(it.title || SITE.name)}</h1><p class="masthead__sub">${rich(SITE.tagline || "")}</p></header>`;
+      html += `<header class="masthead"><h1 class="masthead__title">${esc(FEED.title || SITE.name)}</h1><p class="masthead__sub">${rich(SITE.tagline || "")}</p></header>`;
     }
     if (list.length) html += `<div class="egrid">${list.slice((page - 1) * per, page * per).map(ecardHTML).join("")}</div>` + pageNav(page, total, c, t);
     else html += `<p class="empty">아직 글이 없어요.<br><a href="index.html">매거진 홈으로</a></p>`;
     main.innerHTML = html;
-    if (!filtered && page === 1) runIntro();
-  }
-
-  /* 첫 화면 인트로 "Nok Nok, 노곡": 두드리면(클릭·스크롤) 똑, → 똑. → 문이 열려요. 한 번 보면 다음부터 생략 */
-  const INTRO_KEY = "nogok-intro-seen";
-  function runIntro() {
-    const it = CFG.intro || {};
-    if (it.show === false) return;
-    try { if (localStorage.getItem(INTRO_KEY) === "1") return; } catch (e) { /* 저장소를 못 쓰면 매번 보여요 */ }
-    const knocks = it.knocks || ["똑,", "똑."];
-    const door = it.image ? ` style="--door:url('${esc(it.image)}')"` : "";
-    document.body.insertAdjacentHTML("beforeend",
-      `<div class="intro" role="dialog" aria-modal="true" aria-label="${esc(it.title || "인트로")}">` +
-      `<div class="intro__door intro__door--l"><div class="intro__leaf"${door}></div></div>` +
-      `<div class="intro__door intro__door--r"><div class="intro__leaf"${door}></div></div>` +
-      `<button class="intro__knock" type="button"><span class="intro__title">${esc(it.title || "")}</span>` +
-      `<span class="intro__sub">${rich(it.sub || "")}</span><span class="intro__hint">클릭하거나 스크롤해서 문을 두드려 보세요</span></button>` +
-      `<p class="intro__knocks" aria-live="polite">${knocks.map((k) => `<span>${esc(k)}</span>`).join("")}</p>` +
-      `<button class="intro__skip" type="button">${esc(it.skip || "그냥 들어가기")} →</button></div>`);
-    const el = $(".intro");
-    if (it.image) { const ph = new Image(); ph.onload = () => el.classList.add("has-photo"); ph.src = it.image; }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const beat = reduce ? 0 : 480;
-    let started = false;
-    document.body.style.overflow = "hidden";
-
-    const finish = () => {
-      el.remove();
-      document.body.style.overflow = "";
-      ["wheel", "touchmove", "keydown"].forEach((ev) => window.removeEventListener(ev, onInput));
-    };
-    const open = () => {
-      try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) { /* 저장 못 해도 들어가기는 돼요 */ }
-      el.classList.add("is-open");
-      setTimeout(finish, reduce ? 0 : 1400);
-    };
-    const knock = () => {
-      if (started) return;
-      started = true;
-      el.classList.add("is-knocking");
-      $$(".intro__knocks span", el).forEach((sp, i) => setTimeout(() => {
-        sp.classList.add("is-on");
-        el.classList.remove("is-shake"); void el.offsetWidth; el.classList.add("is-shake");
-      }, beat * i));
-      setTimeout(open, beat * knocks.length + (reduce ? 0 : 260));
-    };
-    const onInput = (e) => {
-      if (e.type === "keydown") {
-        if (e.key === "Escape") { started = true; open(); }
-        else if (["ArrowDown", "PageDown"].includes(e.key)) knock();
-        return;
-      }
-      knock();
-    };
-    $(".intro__knock", el).addEventListener("click", knock);
-    $(".intro__skip", el).addEventListener("click", () => { started = true; open(); });
-    window.addEventListener("wheel", onInput, { passive: true });
-    window.addEventListener("touchmove", onInput, { passive: true });
-    window.addEventListener("keydown", onInput);
-    $(".intro__knock", el).focus({ preventScroll: true });
   }
 
   /* ---------- 5. 아티클 상세 ---------- */
@@ -494,10 +433,10 @@
       const end = b.end;
       return (
         `<section class="b-stack" data-stack data-unit="${esc(unit)}" data-done="${esc(b.done || "")}">` +
-        `<div class="b-stack__stage"><div class="b-stack__bowls" aria-hidden="true">${steps.map(() => `<span class="b-stack__bowl">${BOWL}</span>`).join("")}</div>` +
+        `<div class="b-stack__body"><div class="b-stack__stage"><div class="b-stack__bowls" aria-hidden="true">${steps.map(() => `<span class="b-stack__bowl">${BOWL}</span>`).join("")}</div>` +
         `<p class="b-stack__count" aria-live="polite"></p></div>` +
         `<ol class="b-stack__steps">${steps.map((st, i) =>
-          `<li class="b-stack__step"><span class="b-stack__no">${i + 1}${esc(unit)}</span><h3>${rich(st.title)}</h3><p>${para(st.text || "")}</p></li>`).join("")}</ol>` +
+          `<li class="b-stack__step"><span class="b-stack__no">${i + 1}${esc(unit)}</span><h3>${rich(st.title)}</h3><p>${para(st.text || "")}</p></li>`).join("")}</ol></div>` +
         (end ? `<div class="b-stack__end"><h3>${rich(end.title || "")}</h3>${end.text ? `<p>${rich(end.text)}</p>` : ""}` +
           (end.button && end.link ? `<a class="btn" href="${esc(end.link)}">${esc(end.button)}</a>` : "") + `</div>` : "") +
         `</section>`
