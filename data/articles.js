@@ -109,13 +109,13 @@ const ARTICLES = [
     ]
   },
 
-  /* B · RECIPE — 간장 육수 × 곤드레면 */
+  /* B · RECIPE — 간장 육수에 곤드레면 */
   {
     id: "soy-broth-gondre",
     type: "story",
     category: "recipe",
     series: "ONE BOWL RECIPE",
-    title: "한 그릇 맛있게 먹는 법:\n백종원식 간장 육수 × 곤드레면",
+    title: "한 그릇 맛있게 먹는 법:\n백종원식 간장 육수에 곤드레면",
     subtitle: "집에 있는 진간장으로 차가운 육수를 만들어 나물 면에 부어요.",
     date: "2026. 12. 01",
     editor: "에디터 B",
