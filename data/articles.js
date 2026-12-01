@@ -228,7 +228,7 @@ const ARTICLES = [
       { type: "h", text: "몸 — 나물 한 줌, 고명 세 가지" },
       { type: "p", text: "곤드레는 식이섬유와 무기질이 들어 있는 산나물로 알려져 있고, 곤드레의 일반성분과 무기질 함량을 분석한 연구도 있어요(Lee 외, 2014). 노곡의 곤드레면에는 이 곤드레가 들어가요." },
       { type: "p", text: "여기에 채 썬 오이, 삶은 달걀 반 개, 새콤한 무절임을 올려 보세요. 채소와 단백질 고명이 더해지면 면만 먹을 때보다 한 그릇이 든든해져요." },
-      { type: "img", src: "images/articles/wellbeing-toppings.jpg", caption: "오이, 삶은 달걀, 무절임 고명을 올린 물냉면 (참고 사진: chomjong, CC BY 2.0 · Wikimedia Commons)" },
+      { type: "img", src: "images/articles/wellbeing-toppings.jpg", caption: "파프리카, 오이, 적채, 새싹을 가득 올린 찬 국수 (참고 사진: anokarina, \"Jaengban Guksu\", CC BY-SA 2.0 · Flickr)" },
       { type: "h", text: "알고 먹기 — 육수는 면을 적실 만큼만" },
       { type: "p", text: "음식 웰빙 연구에서는 **푸드 리터러시**도 중요하게 봐요. 영양 정보를 아는 데서 그치지 않고, 그 정보를 실제 식사 선택에 쓰는 힘이에요." },
       { type: "p", text: "냉면에서 꼭 알아 둘 정보는 나트륨이에요. 한국소비자원이 시판 간편식 냉면 10개 제품을 조사했더니 물냉면 1인분의 나트륨은 평균 1,999mg이었고, 그중 평균 83%가 육수에서 나왔어요. WHO는 성인 하루 나트륨 섭취를 2,000mg 미만으로 권고해요." },
