@@ -157,7 +157,7 @@ Nok Nok, 노곡
 | `flip` | 눌러서 뒤집는 **비교 카드** (앞: 사진·이름 / 뒤: 맛·식감·향·육수) | `cards: [{ name, en, tone: "#색", image, rows: [{ label, text }] }]` |
 | `recipe` | **레시피** 카드 (재료 · 순서 · 에디터 팁 · 출처) | `{ type: "recipe", title, serves, ingredients: [], steps: [], tips: [], source }` |
 | `sources` | **출처** 목록 | `{ type: "sources", items: ["…"] }` |
-| `stretch` | 스크롤하면 **면이 세로로 늘어나는** 그림 | `{ type: "stretch", text: "끊지 말고,\n길게." }` |
+| `stretch` | 스크롤하면 **면이 세로로 늘어나는** 그림. `labels`를 넣으면 면 길이를 나눈 점선과 라벨이 면이 닿을 때마다 하나씩 나타나요 | `{ type: "stretch", text: "끊지 말고,\n길게.", labels: ["입", "공중", "그릇"] }` |
 | `thirds` | 사진 위 **1/3 점선 + 라벨** | `{ type: "thirds", src, labels: ["입", "공중", "그릇"], caption }` |
 | `vote` | **투표** 버튼. 고른 건 그 브라우저에만 저장 | `{ type: "vote", id: "slurp-style", question, options: [{ id, label, note }] }` |
 | `youtube` | **유튜브 공식 임베드** | `{ type: "youtube", key: "mukbang", caption }` + `config.js` → `youtube.mukbang: "영상ID"` |
@@ -334,7 +334,7 @@ A~E 썸네일 5장은 기존 `cover-*.jpg`와 같은 일러스트 스타일로 �
 | `images/articles/wellbeing-bowl.jpg` | C 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
 | `images/articles/wellbeing-toppings.jpg` | C 본문: 오이·삶은 달걀·무절임 고명 | ✅ 참고 사진 chomjong, CC BY 2.0 (사진 설명에 출처) |
 | `images/articles/slurp-in-one.jpg` | D 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
-| `images/articles/slurp-lift.jpg` | D 본문: 면을 들어 올린 사진 (1/3 점선이 위에 그려져요) | 세로 3:4, 위=입 / 아래=그릇 |
+| `images/articles/slurp-lift.jpg` | (지금은 안 씀) D 면치기: 노곡 곤드레면을 젓가락으로 들어 올린 사진 | 세로 3:4, 젓가락=위 / 그릇=아래 1/3, 단색 배경, 얼굴 없이. 사진이 생기면 기사 D의 `stretch` 아래에 `{ type: "thirds", src: "images/articles/slurp-lift.jpg", labels: ["입", "공중", "그릇"] }`를 다시 넣어요 |
 | `images/articles/bowl-after-bowl.jpg` | E 카드 썸네일 · 상세 커버 (유튜버 사진 ✕) | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
 
 - ⚠️ 인터넷에서 가져온 사진(CC BY·CC BY-SA·공공누리)은 **출처 표시가 조건**이에요. 사진 설명이나 기사 출처 칸의 출처를 지우지 마세요. 노곡에서 직접 찍은 사진으로 바꾸면 출처 줄도 같이 지우면 돼요.

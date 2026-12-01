@@ -407,6 +407,9 @@
     stretch: (b) =>
       `<div class="b-stretch" data-stretch aria-hidden="true"><span class="b-stretch__sticks"></span>` +
       `<span class="b-stretch__strands">${"<i></i>".repeat(7)}</span><span class="b-stretch__bowl">${BOWL}</span>` +
+      // labels가 있으면 면 길이를 n등분한 점선 + 라벨. 면이 그 구간에 닿으면 하나씩 나타나요 (--at)
+      ((b.labels || []).length ? `<ol class="b-stretch__marks">${b.labels.map((l, i, all) =>
+        `<li style="--at:${(i / all.length + 0.12).toFixed(2)}"><span>${rich(l)} <b>1/${all.length}</b></span></li>`).join("")}</ol>` : "") +
       (b.text ? `<p class="b-stretch__text">${lines(b.text)}</p>` : "") + `</div>`,
     thirds: (b) => {
       const labels = b.labels || ["입", "공중", "그릇"];

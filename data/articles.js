@@ -37,7 +37,7 @@
    { type: "flip", title, cards: [{ name, en, tone, image, rows: [{ label, text }] }] }  ← 뒤집는 비교 카드
    { type: "recipe", title, serves, ingredients: [...], steps: [...], tips: [...], source }    ← 레시피
    { type: "sources", items: ["출처"] }                                 ← 출처 목록
-   { type: "stretch", text: "큰 글씨" }                                 ← 스크롤하면 면이 늘어나요
+   { type: "stretch", text: "큰 글씨", labels: ["입", "공중", "그릇"] }  ← 스크롤하면 면이 늘어나요 (labels: 1/n 점선, 선택)
    { type: "thirds", src: "사진", labels: ["입", "공중", "그릇"], caption } ← 사진 위 1/3 점선
    { type: "vote", id: "투표-이름", question, options: [{ id, label, note }] }  ← 이 브라우저에만 저장
    { type: "youtube", key: "mukbang", caption }                         ← 영상 ID는 config.js youtube
@@ -271,10 +271,9 @@ const ARTICLES = [
     products: ["gondre", "seungma"],
     body: [
       { type: "p", text: "면치기는 면을 끊지 않고 길게 빨아들이며 먹는 방법이에요. 면과 육수가 함께 들어오면서 입안에 향이 퍼져요." },
-      { type: "stretch", text: "끊지 말고,\n길게." },
       { type: "h", text: "1/3 법칙" },
       { type: "p", text: "SBS '3대 천왕'에서 백종원이 소개한 '1/3 법칙'이 있어요. 면을 집어 올렸을 때 입안에 1/3, 공중에 1/3, 그릇 속에 1/3. 이 비율이면 끊기지 않고 끝까지 이어져요." },
-      { type: "thirds", src: "images/articles/slurp-lift.jpg", labels: ["입", "공중", "그릇"], caption: "면을 들어 올렸을 때, 세 등분" },
+      { type: "stretch", text: "끊지 말고,\n길게.", labels: ["입", "공중", "그릇"] },
       { type: "h", text: "나물 면이 면치기에 좋은 이유" },
       { type: "p", text: "곤드레면은 부드럽게 끊겨서 마지막이 깔끔해요. 눈개승마면은 빨아들일 때 고소한 향이 올라와요. 그리고 초록빛이라 사진에 예쁘게 나와요." },
       { type: "h", text: "잘하는 법" },
