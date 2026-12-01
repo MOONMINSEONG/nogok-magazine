@@ -340,6 +340,7 @@ A~E 썸네일 5장은 기존 `cover-*.jpg`와 같은 일러스트 스타일로 �
 | 파일 | 쓰는 곳 | 추천 |
 |---|---|---|
 | `images/intro-door.jpg` | 인트로 닫힌 대문 (가운데 기준으로 좌우 반씩 문짝) | 가로 1920 × 1080, 닫힌 시골집 나무 대문 또는 한옥 문살 |
+| `images/articles/nok-nok.jpg` · `nok-nok-door.jpg` | Nok Nok 기사 썸네일 · 본문 | ✅ 문화재청 한옥 문살 문 사진 (공공누리 제1유형, **출처 표시 필수**. 지우지 마세요) |
 | `images/articles/why-namul.jpg` | A 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
 | `images/articles/why-namul-field.jpg` | A 본문: 산자락의 곤드레·눈개승마 | 가로 1600 |
 | `images/articles/flip-gondre.jpg` | A 비교 카드 앞면: 곤드레면 | 1:1 |

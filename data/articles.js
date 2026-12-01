@@ -54,6 +54,41 @@ const ARTICLES = [
      사진은 모두 images/articles/ 의 자리만 잡아 두었어요. 목록은 README "이미지 교체 목록"
      ═════════════════════════════════════════════ */
 
+  /* NOK NOK — 매거진의 인사 "Nok Nok, 노곡으로 오세요"
+     노곡 이야기는 config.js의 ABOUT(사장님 인터뷰)에서 옮겼어요.
+     문 사진: 문화재청(현 국가유산청), 공공누리 제1유형 — 출처 표시 필수 (아래 sources · 사진 설명에 있어요) */
+  {
+    id: "nok-nok",
+    type: "story",
+    category: "noknok",
+    series: "NOK NOK",
+    title: "Nok Nok,\n노곡으로 오세요",
+    subtitle: "똑똑, 산나물 마을의 문을 두드려 보세요.",
+    date: "2026. 12. 01",
+    editor: "에디터 B",
+    thumbnail: "images/articles/nok-nok.jpg",
+    cover: "",
+    color: "",
+    featured: false,
+    products: ["gondre", "seungma", "gondre-makguksu"],
+    body: [
+      { type: "p", text: "똑똑. 문을 두드리는 소리를 영어로 knock knock이라고 하죠. 노곡의 영어 이름 Nogok과 소리가 닮아서, 이 매거진의 인사를 **Nok Nok, 노곡**으로 정했어요." },
+      { type: "img", src: "images/articles/nok-nok-door.jpg", caption: "닫힌 한옥 문살 문 (사진: 문화재청, 공공누리 제1유형)" },
+      { type: "h", text: "문 너머에는, 하반천의 나물 밭" },
+      { type: "p", text: "문을 열면 강원도 삼척시 노곡면 하반천이에요. 3천 평 정도 되는 밭에서 곤드레와 눈개승마를 길러요." },
+      { type: "h", text: "문을 연 사람" },
+      { type: "p", text: "노곡농산 대표는 식품회사에서 30년 가까이 일하다 귀농했어요. 곤드레 붐이 한창이던 15년쯤 전이에요. 회사에서 연구하고 개발한 걸 가지고 내려와 곤드레 냉면과 곤드레 막국수를 만들었고, 눈개승마 냉면은 나중에 개발했어요." },
+      { type: "h", text: "문 안의 일 년" },
+      { type: "p", text: "봄에는 나물을 거둬요. 겨울에는 그 나물로 면을 만들어 냉동창고에 보관해요. 냉면이 나가는 5~8월이 되면 택배로 보내요. 지금까지는 먹어 본 사람들의 입소문으로 팔아 왔어요." },
+      { type: "h", text: "그래서, 노곡으로 오세요" },
+      { type: "p", text: "이 매거진은 노곡의 문을 두드리는 이야기들이에요. 나물이 왜 면이 되었는지, 한 그릇을 어떻게 먹으면 맛있는지, 삼척에서 곤드레를 따라 하루를 보내는 법까지. 마음이 가는 이야기부터 하나씩 두드려 보세요." },
+      { type: "p", text: "직접 찾아오고 싶다면 미리 전화로 물어봐 주세요. 010-9900-2835 · 밭·작업장 방문 가능 여부 [확인 필요]" },
+      { type: "farmer", text: "[입력 필요] 사장님께 직접 받은 한마디를 넣어 주세요.", by: "노곡농산 대표" },
+      { type: "summary", lines: ["Nok Nok은 노곡(Nogok)과 노크(knock)를 합친 매거진의 인사.", "문 너머에는 하반천 3천 평의 곤드레·눈개승마 밭이 있다.", "봄엔 나물을 거두고, 겨울엔 면을 만들고, 여름엔 보낸다."] },
+      { type: "sources", items: ["문 사진: 문화재청(현 국가유산청), \"Doors of Head House and Gwangamdang of Ori Lee Won-ik\" (2016), 공공누리 제1유형 · Wikimedia Commons"] }
+    ]
+  },
+
   /* A · NAMUL — 왜 냉면에 나물을 넣었을까 */
   {
     id: "why-namul",
