@@ -326,7 +326,7 @@ A~E 썸네일 5장은 기존 `cover-*.jpg`와 같은 일러스트 스타일로 �
 |---|---|---|
 | `images/articles/nok-nok.jpg` · `nok-nok-door.jpg` | Nok Nok 기사 썸네일 · 본문 | ✅ 문화재청 한옥 문살 문 사진 (공공누리 제1유형, **출처 표시 필수**. 지우지 마세요) |
 | `images/articles/why-namul.jpg` | A 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
-| `images/articles/field.jpg` (기존 사진 재사용) | A 본문: 산나물 밭 | ✅ 노곡 밭 사진이 생기면 `why-namul-field.jpg`로 넣고 articles.js의 src를 바꾸세요 |
+| `images/articles/seungma-plant.jpg` | A 본문: 눈개승마 | ✅ Qwert1234, CC BY-SA 3.0 (출처 표시 필수, 사진 설명에 있어요). 노곡 밭의 곤드레·눈개승마 사진이 생기면 바꿔 주세요 |
 | `images/articles/flip-gondre.jpg` | A 비교 카드 앞면: 곤드레 | ✅ Hyeon-Jeong Suk, CC BY 2.0 (출처 표시 필수, 기사 A 출처 칸) |
 | `images/articles/flip-seungma.jpg` | A 비교 카드 앞면: 눈개승마 | ✅ Qwert1234, CC BY-SA 3.0 (출처 표시 필수, 기사 A 출처 칸) |
 | `images/articles/soy-broth-gondre.jpg` | B 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |

@@ -106,7 +106,7 @@ const ARTICLES = [
     products: ["gondre", "seungma"],
     body: [
       { type: "p", text: "노곡면 산자락에는 봄마다 곤드레와 눈개승마가 올라와요. 데쳐서 무치고, 밥에 얹고, 그렇게 반찬으로만 먹기엔 아까웠어요. 그래서 매일 먹는 면에 담았습니다." },
-      { type: "img", src: "images/articles/field.jpg", caption: "산 아래 펼쳐진 산나물 밭" },
+      { type: "img", src: "images/articles/seungma-plant.jpg", caption: "꽃이 핀 눈개승마. 나물로는 봄에 올라오는 어린순을 먹어요 (사진: Qwert1234, CC BY-SA 3.0 · Wikimedia Commons, 가로로 잘라 사용)" },
       { type: "h", text: "색 — 회색 냉면 옆에 두면 바로 보여요" },
       { type: "p", text: "곤드레면은 은은한 쑥빛 초록, 눈개승마면은 그보다 짙은 녹갈색이에요. 흔히 보던 회색 냉면과 나란히 두면 한눈에 구분돼요." },
       { type: "h", text: "향 — 육수를 부어도 남아요" },
