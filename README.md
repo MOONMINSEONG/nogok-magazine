@@ -330,13 +330,14 @@ A~E 썸네일 5장은 기존 `cover-*.jpg`와 같은 일러스트 스타일로 �
 | `images/articles/flip-gondre.jpg` | A 비교 카드 앞면: 곤드레 | ✅ Hyeon-Jeong Suk, CC BY 2.0 (출처 표시 필수, 기사 A 출처 칸) |
 | `images/articles/flip-seungma.jpg` | A 비교 카드 앞면: 눈개승마 | ✅ Qwert1234, CC BY-SA 3.0 (출처 표시 필수, 기사 A 출처 칸) |
 | `images/articles/soy-broth-gondre.jpg` | B 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
-| `images/articles/soy-broth-bowl.jpg` | B 본문: 간장 국물 국수 한 그릇 | ✅ 참고 사진 毒島みるく, CC0 (출처 표시 의무는 없지만 사진 설명에 적어 둠). 노곡 곤드레면 간장 육수 사진으로 바꾸면 더 좋아요 |
+| `images/articles/soy-broth-kakesoba.jpg` | B 본문: 간장 국물 국수 한 그릇 | ✅ 참고 사진 毒島みるく, CC0 (출처 표시 의무는 없지만 사진 설명에 적어 둠). 노곡 곤드레면 간장 육수 사진으로 바꾸면 더 좋아요 |
 | `images/articles/wellbeing-bowl.jpg` | C 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
-| `images/articles/wellbeing-toppings.jpg` | C 본문: 채소를 가득 올린 찬 국수 | ✅ 참고 사진 anokarina, CC BY-SA 2.0 · Flickr (출처 표시 필수, 사진 설명에 있어요). 노곡 곤드레면에 채소를 올린 사진으로 바꾸면 더 좋아요 |
+| `images/articles/wellbeing-veggies.jpg` | C 본문: 채소를 가득 올린 찬 국수 | ✅ 참고 사진 anokarina, CC BY-SA 2.0 · Flickr (출처 표시 필수, 사진 설명에 있어요). 노곡 곤드레면에 채소를 올린 사진으로 바꾸면 더 좋아요 |
 | `images/articles/slurp-in-one.jpg` | D 카드 썸네일 · 상세 커버 | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
 | `images/articles/slurp-lift.jpg` | (지금은 안 씀) D 면치기: 노곡 곤드레면을 젓가락으로 들어 올린 사진 | 세로 3:4, 젓가락=위 / 그릇=아래 1/3, 단색 배경, 얼굴 없이. 사진이 생기면 기사 D의 `stretch` 아래에 `{ type: "thirds", src: "images/articles/slurp-lift.jpg", labels: ["입", "공중", "그릇"] }`를 다시 넣어요 |
 | `images/articles/bowl-after-bowl.jpg` | E 카드 썸네일 · 상세 커버 (유튜버 사진 ✕) | ✅ 일러스트 썸네일 들어 있음 (사진으로 바꿔도 돼요, 1:1) |
 
+- ⚠️ 사진을 바꿀 때는 **새 파일 이름**으로 넣고 articles.js의 src를 바꾸세요. 같은 이름으로 덮어쓰면 GitHub Pages가 10분 정도 예전 사진을 보여줘요.
 - ⚠️ 인터넷에서 가져온 사진(CC BY·CC BY-SA·공공누리)은 **출처 표시가 조건**이에요. 사진 설명이나 기사 출처 칸의 출처를 지우지 마세요. 노곡에서 직접 찍은 사진으로 바꾸면 출처 줄도 같이 지우면 돼요.
 - 기존 글의 썸네일은 4:5 세로였는데, 메인 카드가 **정사각형**이라 가운데 기준으로 위아래가 조금 잘려요.
 - 상세 페이지 왼쪽 큰 사진은 여전히 4:5예요 (`cover`가 비어 있으면 `thumbnail`을 같이 써요).
