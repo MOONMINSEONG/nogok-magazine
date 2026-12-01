@@ -84,6 +84,13 @@
   window.NG = {
     ok(img) { img.parentNode.classList.add("is-loaded"); },
     err(img) {
+      // 네트워크가 잠깐 끊겨 실패했을 수 있으니 한 번은 다시 받아와요
+      if (!img.hasAttribute("data-retried")) {
+        const src = img.getAttribute("src");
+        img.setAttribute("data-retried", "");
+        img.src = src + (src.includes("?") ? "&" : "?") + "retry=1";
+        return;
+      }
       const fb = img.getAttribute("data-fallback");
       if (fb) { img.removeAttribute("data-fallback"); img.src = fb; } else img.remove();
     },
