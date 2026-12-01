@@ -1,18 +1,15 @@
 /* =====================================================================
    아티클 (articles.js)  ← 글 추가·수정은 이 파일에서만
    ---------------------------------------------------------------------
-   메인 블록 1개 = 매거진 1호(VOL)
-     · 큰 사진 자리 = 그 호에서 featured: true 인 글 (커버)
-     · 카드 4칸   = 면의 유래 / 누들 플레이리스트 / 면 레거시 / 면 아트워크
-                    (type이 같은 칸에 자동으로 들어가요)
-   → 새 호를 만들려면 issue: 4 인 글을 5개(커버 1 + 코너 4) 쓰면 끝!
+   메인 = 2열 카드 목록 (최신 날짜가 맨 위, 모바일은 1열)
+   → 새 글은 아래 형식으로 하나 추가하면 끝!
 
    [아티클 한 개]
    {
      id: "farm",              // 영어·숫자·하이픈. 겹치면 안 됨 (주소: article.html?id=farm)
-     issue: 1,                // 몇 호에 실을지 (숫자가 클수록 메인 위쪽)
-     type: "legacy",          // origin | playlist | legacy | artwork | pamphlet | course
-     category: "cat2",        // cat1~cat4 (이름은 config.js)
+     issue: 1,                // (선택) 예전 VOL 번호. 상세 페이지에 VOL.01처럼 붙어요
+     type: "story",           // story | origin | playlist | legacy | artwork | pamphlet | course ...
+     category: "noknok",      // noknok | recipe | wellbeing | namul | food (이름은 config.js)
      series: "LOCAL LIFE",    // 상세 페이지 제목 위 작은 영문 (선택)
      title: "제목",            // \n 을 넣으면 상세 페이지에서 줄바꿈
      subtitle: "부제목",
@@ -21,8 +18,9 @@
      thumbnail: "images/articles/field.jpg",  // 카드·커버·상세 공통 사진 (세로 4:5 추천)
      cover: "",               // (선택) 커버 자리·상세 왼쪽에 다른 사진을 쓰고 싶을 때
      color: "",               // (선택) 상세 페이지 오른쪽 패널 색
-     featured: false,         // true = 그 호의 커버 (큰 사진 자리)
+     featured: false,         // (예전 VOL 커버 표시. 지금 메인에서는 안 써요)
      products: [],            // 글 아래 구매 버튼. 예) ["gondre"]
+     productsTitle: "",       // (선택) 구매 버튼 칸 제목. 비우면 "이 글에 나온 한 그릇"
      body: [ ...본문 조각... ]
    }
 
@@ -33,11 +31,240 @@
    { type: "quote", text: "인용구", by: "말한 사람" }
    { type: "slide", src: "사진", title: "큰 글씨", text: "작은 글씨" }   ← pamphlet
 
+   [새 본문 조각] (어느 type의 글에서나 써요. 예시는 아래 A~E 글)
+   { type: "farmer", text: "농부의 한마디", by: "말한 사람" }          ← 손글씨 인용 박스
+   { type: "summary", lines: ["첫 줄", "둘째 줄", "셋째 줄"] }         ← 글 끝 "한 줄 요약"
+   { type: "flip", title, cards: [{ name, en, tone, image, rows: [{ label, text }] }] }  ← 뒤집는 비교 카드
+   { type: "recipe", title, serves, ingredients: [...], steps: [...], tips: [...], source }    ← 레시피
+   { type: "sources", items: ["출처"] }                                 ← 출처 목록
+   { type: "stretch", text: "큰 글씨" }                                 ← 스크롤하면 면이 늘어나요
+   { type: "thirds", src: "사진", labels: ["입", "공중", "그릇"], caption } ← 사진 위 1/3 점선
+   { type: "vote", id: "투표-이름", question, options: [{ id, label, note }] }  ← 이 브라우저에만 저장
+   { type: "youtube", key: "mukbang", caption }                         ← 영상 ID는 config.js youtube
+   { type: "stack", unit: "그릇", done: "아직 안 질림", steps: [{ title, text }], end: { title, text, button, link } }
+
    playlist 글은 side · tracks, artwork 글은 exhibition, course(맛집 코스) 글은 course · stops 칸이 더 있어요.
    ⚠️ 조각·아티클 사이에는 쉼표(,)
    ===================================================================== */
 
 const ARTICLES = [
+
+  /* ═════════════════════════════════════════════
+     NOK NOK, 노곡 — 2026년 12월 새 글 (A~E)
+     사진은 모두 images/articles/ 의 자리만 잡아 두었어요. 목록은 README "이미지 교체 목록"
+     ═════════════════════════════════════════════ */
+
+  /* A · NAMUL — 왜 냉면에 나물을 넣었을까 */
+  {
+    id: "why-namul",
+    type: "origin",
+    category: "namul",
+    series: "WHY NAMUL",
+    title: "왜 냉면에\n나물을 넣었을까",
+    subtitle: "반찬으로만 먹기 아까웠던 산나물, 매일 먹는 면에 담았어요.",
+    date: "2026. 12. 01",
+    editor: "에디터 A",
+    thumbnail: "images/articles/why-namul.jpg",
+    cover: "",
+    color: "",
+    featured: false,
+    products: ["gondre", "seungma"],
+    body: [
+      { type: "p", text: "노곡면 산자락에는 봄마다 곤드레와 눈개승마가 올라와요. 데쳐서 무치고, 밥에 얹고, 그렇게 반찬으로만 먹기엔 아까웠어요. 그래서 매일 먹는 면에 담았습니다." },
+      { type: "img", src: "images/articles/why-namul-field.jpg", caption: "봄, 노곡면 산자락의 곤드레와 눈개승마" },
+      { type: "h", text: "색 — 회색 냉면 옆에 두면 바로 보여요" },
+      { type: "p", text: "곤드레면은 은은한 쑥빛 초록, 눈개승마면은 그보다 짙은 녹갈색이에요. 흔히 보던 회색 냉면과 나란히 두면 한눈에 구분돼요." },
+      { type: "h", text: "향 — 육수를 부어도 남아요" },
+      { type: "p", text: "곤드레는 구수하고 순한 풀향, 눈개승마는 고소한 향이 나요. 차가운 육수를 부어도 향이 쉽게 묻히지 않아요." },
+      { type: "h", text: "맛 — 담백하거나, 감칠맛 있거나" },
+      { type: "p", text: "곤드레면은 담백하고 깔끔해요. 눈개승마는 '고기 맛 나는 나물'이라고 불릴 만큼 감칠맛이 있어요." },
+      { type: "h", text: "식감 — 부드럽게 씹히는 결" },
+      { type: "p", text: "나물의 섬유질 덕분에 면에 부드럽게 씹히는 결이 생겨요. 한 젓가락 길게 들어 올려 보면 알 수 있어요." },
+      { type: "farmer", text: "[입력 필요] 사장님께 직접 받은 한마디를 넣어 주세요.", by: "노곡농산 대표" },
+      {
+        type: "flip",
+        title: "곤드레 vs 눈개승마",
+        cards: [
+          {
+            name: "곤드레면", en: "GONDRE", tone: "#8fa86a", image: "images/articles/flip-gondre.jpg",
+            rows: [
+              { label: "맛", text: "담백하고 깔끔해요" },
+              { label: "식감", text: "부드럽게 씹히는 결" },
+              { label: "향", text: "구수하고 순한 풀향" },
+              { label: "어울리는 육수", text: "간장 육수 · 노곡 냉면 육수" }
+            ]
+          },
+          {
+            name: "눈개승마면", en: "SEUNGMA", tone: "#5e5a36", image: "images/articles/flip-seungma.jpg",
+            rows: [
+              { label: "맛", text: "'고기 맛 나는 나물'이라 불릴 만한 감칠맛" },
+              { label: "식감", text: "부드럽게 씹히는 결" },
+              { label: "향", text: "고소한 향" },
+              { label: "어울리는 육수", text: "식초를 조금 줄인 간장 육수 · 노곡 냉면 육수" }
+            ]
+          }
+        ]
+      },
+      { type: "summary", lines: ["반찬으로만 먹기 아까운 산나물을 면에 담았다.", "곤드레는 쑥빛에 순한 풀향, 눈개승마는 녹갈색에 고소한 감칠맛.", "나물 섬유질 덕분에 부드럽게 씹히는 결이 생긴다."] }
+    ]
+  },
+
+  /* B · RECIPE — 간장 육수 × 곤드레면 */
+  {
+    id: "soy-broth-gondre",
+    type: "story",
+    category: "recipe",
+    series: "ONE BOWL RECIPE",
+    title: "한 그릇 맛있게 먹는 법:\n백종원식 간장 육수 × 곤드레면",
+    subtitle: "집에 있는 진간장으로 차가운 육수를 만들어 나물 면에 부어요.",
+    date: "2026. 12. 01",
+    editor: "에디터 B",
+    thumbnail: "images/articles/soy-broth-gondre.jpg",
+    cover: "",
+    color: "",
+    featured: false,
+    products: ["gondre", "seungma"],
+    productsTitle: "이 면 먹어보기",
+    body: [
+      { type: "p", text: "냉면 육수가 똑 떨어진 날, 진간장 한 병이면 충분해요. 달고 짜고 새콤한 간장 육수는 곤드레면의 풀향과 잘 어울려요." },
+      { type: "img", src: "images/articles/soy-broth-bowl.jpg", caption: "간장 육수를 부은 곤드레면 한 그릇" },
+      {
+        type: "recipe",
+        title: "간장 육수 곤드레면",
+        serves: "2인분",
+        ingredients: [
+          "노곡농산 곤드레면 또는 눈개승마면 2인분",
+          "물 500ml",
+          "진간장 100g",
+          "황설탕 35g",
+          "맛술 30g",
+          "식초 30g",
+          "대파·청양고추 약간",
+          "참기름",
+          "얼음"
+        ],
+        steps: [
+          "물 한 국자와 진간장, 황설탕, 맛술을 넣고 한 번 끓여요.",
+          "남은 물을 섞고 냉장고에서 차게 식혀요.",
+          "식초를 넣어요.",
+          "면은 포장지에 적힌 시간대로 삶아 찬물에 비벼 헹궈요.",
+          "그릇에 면과 얼음을 담고 육수를 부어요.",
+          "대파와 청양고추를 올리고 참기름을 둘러요."
+        ],
+        tips: [
+          "곤드레면은 간장 육수와 풀향이 잘 맞아요.",
+          "눈개승마면이라면 식초를 조금 줄여도 좋아요."
+        ],
+        source: "백종원 '백종원의 요리비책' 간장냉국수 레시피를 응용"
+      },
+      { type: "summary", lines: ["진간장·황설탕·맛술을 한 번 끓이고, 물을 섞어 차게 식힌다.", "식초는 식힌 뒤에, 면은 찬물에 비벼 헹군다.", "곤드레면엔 그대로, 눈개승마면엔 식초를 조금 덜."] }
+    ]
+  },
+
+  /* C · WELLBEING — 냉면으로 웰빙 챙기기
+     ⚠️ 효능은 "~로 알려져 있다"까지만. 병을 막거나 고친다는 표현은 쓰지 마세요. */
+  {
+    id: "wellbeing-naengmyeon",
+    type: "story",
+    category: "wellbeing",
+    series: "LIGHT BOWL",
+    title: "냉면으로\n웰빙 챙기기",
+    subtitle: "나물 한 줌이 든 면에 가벼운 고명, 그리고 육수는 반만.",
+    date: "2026. 11. 30",
+    editor: "에디터 A",
+    thumbnail: "images/articles/wellbeing-bowl.jpg",
+    cover: "",
+    color: "",
+    featured: false,
+    products: ["gondre", "seungma"],
+    body: [
+      { type: "p", text: "냉면 한 그릇을 조금 더 가볍게, 조금 더 든든하게 먹는 방법을 모았어요. 거창한 건 없어요. 고명 몇 가지와 육수 한 모금의 차이예요." },
+      { type: "h", text: "나물 한 줌이 면 속에" },
+      { type: "p", text: "곤드레와 눈개승마는 식이섬유와 무기질이 들어 있는 산나물로 알려져 있어요. 노곡의 면에는 그 나물이 들어가요." },
+      { type: "h", text: "가볍게, 그러나 든든하게" },
+      { type: "p", text: "채 썬 오이, 삶은 달걀 반 개, 새콤한 무절임. 고명 세 가지만 올려도 한 그릇이 든든해져요." },
+      { type: "img", src: "images/articles/wellbeing-toppings.jpg", caption: "오이, 삶은 달걀, 무절임 고명" },
+      { type: "h", text: "육수는 반만 마시기" },
+      { type: "p", text: "시원한 육수는 끝까지 마시고 싶어지지만, 나트륨이 걱정된다면 반쯤 남겨 두세요. 면과 고명을 먼저 즐기고 육수는 몇 모금으로 충분해요." },
+      { type: "h", text: "제철 나물, 일 년 내내" },
+      { type: "p", text: "곤드레와 눈개승마는 봄에 나는 나물이에요. 봄 나물을 면으로 만들어 두니, 계절과 상관없이 나물을 즐길 수 있어요." },
+      { type: "farmer", text: "[입력 필요] 사장님께 직접 받은 한마디를 넣어 주세요.", by: "노곡농산 대표" },
+      { type: "summary", lines: ["곤드레·눈개승마는 식이섬유와 무기질이 있는 산나물로 알려져 있다.", "오이·삶은 달걀·무절임 고명으로 가볍지만 든든하게.", "나트륨이 걱정되면 육수는 반만."] },
+      { type: "sources", items: ["[입력 필요] 농촌진흥청 국가표준식품성분표 — 곤드레·눈개승마 항목 (버전·확인 날짜)", "[입력 필요] 추가 출처"] }
+    ]
+  },
+
+  /* D · FOOD — 냉면 면치기 */
+  {
+    id: "slurp-in-one",
+    type: "story",
+    category: "food",
+    series: "HOW TO SLURP",
+    title: "곤드레면, 끊지 말고\n한 번에 — 냉면 면치기",
+    subtitle: "입안 1/3, 공중 1/3, 그릇 속 1/3. 후루룩, 길게.",
+    date: "2026. 11. 30",
+    editor: "에디터 B",
+    thumbnail: "images/articles/slurp-in-one.jpg",
+    cover: "",
+    color: "",
+    featured: false,
+    products: ["gondre", "seungma"],
+    body: [
+      { type: "p", text: "면치기는 면을 끊지 않고 길게 빨아들이며 먹는 방법이에요. 면과 육수가 함께 들어오면서 입안에 향이 퍼져요." },
+      { type: "stretch", text: "끊지 말고,\n길게." },
+      { type: "h", text: "1/3 법칙" },
+      { type: "p", text: "SBS '3대 천왕'에서 백종원이 소개한 '1/3 법칙'이 있어요. 면을 집어 올렸을 때 입안에 1/3, 공중에 1/3, 그릇 속에 1/3. 이 비율이면 끊기지 않고 끝까지 이어져요." },
+      { type: "thirds", src: "images/articles/slurp-lift.jpg", labels: ["입", "공중", "그릇"], caption: "면을 들어 올렸을 때, 세 등분" },
+      { type: "h", text: "나물 면이 면치기에 좋은 이유" },
+      { type: "p", text: "곤드레면은 부드럽게 끊겨서 마지막이 깔끔해요. 눈개승마면은 빨아들일 때 고소한 향이 올라와요. 그리고 초록빛이라 사진에 예쁘게 나와요." },
+      { type: "h", text: "잘하는 법" },
+      { type: "p", text: "**1. 한 입 분량만 집기** — 욕심내면 중간에 끊겨요.\n**2. 그릇을 입 가까이** — 육수가 튀지 않아요.\n**3. 후루룩** — 망설이지 말고 한 번에.\n**4. 끝은 그릇 위에서 끊기** — 남은 면은 그릇으로." },
+      { type: "p", text: "소리가 불편한 사람도 있으니 상황에 맞게 먹어요. 가위로 잘라 먹어도 괜찮아요. 맛있게 먹는 게 먼저예요." },
+      { type: "vote", id: "slurp-style", question: "나의 면치기 스타일은?", options: [
+        { id: "cut", label: "끊어 먹기", note: "한 입씩, 단정하게" },
+        { id: "slurp", label: "면치기", note: "후루룩, 한 번에" },
+        { id: "scissors", label: "가위파", note: "일단 자르고 시작" }
+      ] },
+      { type: "p", text: "끊지 말고, 길게. 노곡의 봄을 한 번에 들이마시세요." },
+      { type: "summary", lines: ["면치기는 면과 육수를 함께 길게 빨아들이는 방법.", "입안 1/3, 공중 1/3, 그릇 속 1/3.", "소리가 불편한 자리라면 끊어 먹거나 가위로 잘라도 괜찮다."] }
+    ]
+  },
+
+  /* E · FOOD — 몇 그릇을 먹어도, 냉면은 냉면
+     ⚠️ 유튜버 사진은 넣지 않아요. 영상은 config.js → youtube.mukbang 에 영상 ID만 넣으면 공식 임베드로 나와요. */
+  {
+    id: "bowl-after-bowl",
+    type: "story",
+    category: "food",
+    series: "ONE MORE BOWL",
+    title: "몇 그릇을 먹어도,\n냉면은 냉면",
+    subtitle: "차갑고, 새콤하고, 바꿔 먹을 수 있어서. 냉면이 질리지 않는 이유.",
+    date: "2026. 11. 29",
+    editor: "에디터 A",
+    thumbnail: "images/articles/bowl-after-bowl.jpg",
+    cover: "",
+    color: "",
+    featured: false,
+    products: ["gondre", "seungma", "broth"],
+    body: [
+      { type: "p", text: "먹방 유튜버들은 냉면을 몇 그릇씩 쌓아 두고도 끝까지 맛있게 먹어요. 보는 사람도 궁금해져요. 왜 냉면은 질리지 않을까요?" },
+      { type: "youtube", key: "mukbang", caption: "영상 출처: YouTube 떵개떵 채널" },
+      {
+        type: "stack",
+        unit: "그릇",
+        done: "아직 안 질림",
+        steps: [
+          { title: "차가운 온도가 입을 리셋해요", text: "한 젓가락 먹을 때마다 차가운 육수가 입안을 개운하게 정리해 줘요." },
+          { title: "식초 산미가 다음 젓가락을 불러요", text: "새콤한 맛이 입맛을 다시 깨워요." },
+          { title: "물냉면과 비빔냉면을 오가요", text: "시원한 물냉면, 매콤한 비빔냉면. 번갈아 먹으면 맛이 바뀌어요." },
+          { title: "나물 향이 그릇마다 달라요", text: "곤드레의 풀향, 눈개승마의 고소한 향. 같은 냉면이라도 그릇마다 느낌이 달라요." }
+        ],
+        end: { title: "당신은 몇 그릇까지?", text: "곤드레 한 그릇, 눈개승마 한 그릇. 일단 두 그릇부터 시작해 볼까요.", button: "한 그릇 고르기", link: "shop.html" }
+      },
+      { type: "quote", text: "[입력 필요] 에디터 한마디", by: "에디터 A" },
+      { type: "summary", lines: ["차가운 온도가 입을 개운하게 리셋한다.", "식초 산미, 물냉·비냉 오가기로 맛이 계속 바뀐다.", "나물 향 덕분에 그릇마다 느낌이 다르다."] }
+    ]
+  },
 
   /* ═════════════════════════════════════════════
      VOL.03 — 삼척 누들 로드
@@ -54,7 +281,7 @@ const ARTICLES = [
     id: "noodle-road",
     issue: 3,
     type: "course",
-    category: "cat3",
+    category: "food",
     series: "GONDRE ROAD · SAMCHEOK",
     title: "노곡 밭에서,\n삼척 곤드레 한 바퀴.",
     subtitle: "곤드레 밭에서 출발해 곤드레 냉면, 곤드레 만두, 곤드레 정식까지. 삼척에서 곤드레를 맛보는 하루 코스.",
@@ -164,7 +391,7 @@ const ARTICLES = [
     id: "eosuri",
     issue: 3,
     type: "scratch",
-    category: "cat1",
+    category: "namul",
     series: "NEXT INGREDIENT",
     title: "다음 주인공,\n긁어서 확인하세요.",
     subtitle: "곤드레, 눈개승마 다음으로 노곡이 준비하고 있는 산나물. 은박 아래에 있어요.",
@@ -205,7 +432,7 @@ const ARTICLES = [
     id: "nogok-numbers",
     issue: 3,
     type: "scrolly",
-    category: "cat2",
+    category: "noknok",
     series: "BY THE NUMBERS",
     title: "숫자로 보는,\n노곡농산.",
     subtitle: "30년, 15년, 3천 평, 4개월. 스크롤을 내리면 숫자가 움직여요.",
@@ -240,7 +467,7 @@ const ARTICLES = [
     id: "farmer-interview",
     issue: 3,
     type: "legacy",
-    category: "cat2",
+    category: "noknok",
     series: "INTERVIEW",
     title: "30년 공장에서,\n15년 밭으로.",
     subtitle: "삼척 노곡면 하반천, 산나물로 면을 뽑는 노곡농산 정의훈 대표 이야기.",
@@ -281,7 +508,7 @@ const ARTICLES = [
     id: "habancheon-year",
     issue: 3,
     type: "dial",
-    category: "cat2",
+    category: "noknok",
     series: "SEASON DIAL",
     title: "겨울에 뽑고,\n여름에 보냅니다.",
     subtitle: "돌려 보는 노곡농산의 1년. 다이얼을 돌리면 그달의 노곡이 나와요.",
@@ -316,7 +543,7 @@ const ARTICLES = [
     id: "table",
     issue: 2,
     type: "pamphlet",
-    category: "cat3",
+    category: "food",
     series: "TABLE CLUB",
     title: "오늘의 메뉴는,\n시원한 취향.",
     subtitle: "거창하지 않아도 충분히 근사한, 나만의 한 그릇 만들기.",
@@ -343,7 +570,7 @@ const ARTICLES = [
     id: "my-bowl",
     issue: 2,
     type: "builder",
-    category: "cat3",
+    category: "food",
     series: "TABLE CLUB · BOWL BUILDER",
     title: "나만의 한 그릇,\n직접 담아 볼까?",
     subtitle: "면, 육수, 고명, 그릇. 고르는 대로 한 그릇이 완성되는 TABLE CLUB 빌더.",
@@ -396,7 +623,7 @@ const ARTICLES = [
     id: "taste-note",
     issue: 2,
     type: "pamphlet",
-    category: "cat3",
+    category: "food",
     series: "TASTE NOTE",
     title: "노곡 면,\n맛 노트.",
     subtitle: "향은 살짝 쌉싸름, 식감은 질기지 않게. 한 입 전에 읽는 맛 노트.",
@@ -423,7 +650,7 @@ const ARTICLES = [
     id: "texture",
     issue: 2,
     type: "sound",
-    category: "cat4",
+    category: "food",
     series: "SLURP PAD",
     title: "후루룩, 이 순간을\n기다렸지.",
     subtitle: "후루룩, 달그락, 쪼르륵. 냉면 한 그릇의 소리를 키보드로 연주해 보세요.",
@@ -459,7 +686,7 @@ const ARTICLES = [
     id: "just-one-bowl",
     issue: 2,
     type: "artwork",
-    category: "cat4",
+    category: "food",
     series: "NOODLE ART · ONLINE EXHIBITION",
     title: "면으로 그린,\n노곡의 하루.",
     subtitle: "물감 대신 면으로. 새벽 밭에서 마지막 한 그릇까지, 여섯 점.",
@@ -492,7 +719,7 @@ const ARTICLES = [
     id: "cold",
     issue: 1,
     type: "legacy",
-    category: "cat3",
+    category: "food",
     series: "COVER STORY · EAT",
     title: "오늘도,\n냉면각.",
     subtitle: "익숙한 한 그릇에서 발견한 뜻밖의 취향.",
@@ -518,7 +745,7 @@ const ARTICLES = [
     id: "greens",
     issue: 1,
     type: "specimen",
-    category: "cat1",
+    category: "namul",
     series: "NOGOK HERBARIUM",
     title: "산나물이\n이렇게 쿨할 일?",
     subtitle: "곤드레, 눈개승마, 그리고 어수리. 표본 카드로 먼저 만나는 노곡의 산나물.",
@@ -561,7 +788,7 @@ const ARTICLES = [
     id: "noodle-playlist",
     issue: 1,
     type: "playlist",
-    category: "cat4",
+    category: "food",
     series: "NOODLE PLAYLIST",
     title: "새벽 밭부터,\n빈 그릇까지.",
     subtitle: "면 삶는 4분, 육수 붓는 30초. 그 사이에 틀어둘 여덟 곡.",
@@ -594,7 +821,7 @@ const ARTICLES = [
     id: "farm",
     issue: 1,
     type: "journey",
-    category: "cat2",
+    category: "noknok",
     series: "FROM FIELD TO BOWL",
     title: "이 한 그릇의 시작은,\n생각보다 초록.",
     subtitle: "하반천의 밭에서 당신의 식탁까지. 스크롤을 내리면 한 그릇의 여정이 옆으로 흘러가요.",
@@ -626,7 +853,7 @@ const ARTICLES = [
     id: "hands",
     issue: 1,
     type: "silk",
-    category: "cat4",
+    category: "food",
     series: "NOODLE DRAWING",
     title: "맛을 만드는 건,\n결국 손.",
     subtitle: "이번엔 당신의 손 차례. 그리는 대로 면발이 흘러가는 드로잉 놀이.",

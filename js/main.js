@@ -36,7 +36,7 @@
   const SITE = CFG.site || {};
   const CATS = CFG.categories || [];
   const COLORS = CFG.colors || {};
-  const FEED = Object.assign({ slots: ["origin", "playlist", "legacy", "artwork"], issuesPerPage: 3, bannerEvery: 2, showEmptySlots: true }, CFG.feed || {});
+  const FEED = Object.assign({ perPage: 12 }, CFG.feed || {});
   const params = new URLSearchParams(location.search);
 
   /* ---------- 1. 작은 도구 ---------- */
@@ -68,7 +68,6 @@
   const typeOf = (t) => TYPES[t] || { name: t || "", en: "" };
   const typeUrl = (t) => `index.html?type=${encodeURIComponent(t)}`;
   const vol = (no) => "VOL." + String(no).padStart(2, "0");
-  const issueTitle = (no) => ((CFG.issues || []).find((x) => Number(x.no) === Number(no)) || {}).title || "";
   const hasIssue = (a) => a.issue !== undefined && a.issue !== null && a.issue !== "" && !isNaN(Number(a.issue));
 
   // 바탕색이 어두우면 글자를 밝게
@@ -207,102 +206,21 @@
       `</a>`
     );
   }
-  function emptyCardHTML(type, no) {
-    const name = typeOf(type).name;
+  /* 메인 목록 카드: 정사각형 썸네일(왼쪽 아래 카테고리) → 제목 → 한 줄 부제 → 날짜 + 필자 */
+  function ecardHTML(a) {
     return (
-      `<div class="pcard pcard--empty" aria-hidden="true"><div class="media pcard__media"><div class="ph"><b>${esc(name)} 자리</b><span>issue: ${esc(no)}, type: "${esc(type)}" 글을 추가하면 채워져요</span></div></div>` +
-      `<p class="pcard__type">${esc(name)}</p><p class="pcard__title">이 호의 ${esc(name)}</p>` +
-      `<div class="pcard__foot"><div><p class="pcard__sub">부제목이 들어갈 자리</p><span class="pcard__date">YYYY. MM. DD</span></div></div></div>`
-    );
-  }
-  function featureHTML(a) {
-    return (
-      `<a class="feature" href="${articleUrl(a.id)}">` +
-      media({ src: imgOf(a), fallback: a.thumbnail, label: "대표 이미지", ratio: "4:5", alt: "", lazy: false }) +
-      `<div class="feature__info"><div class="feature__text">` +
-      `<p class="feature__cat">${rich(cat(a.category).name)}</p>` +
-      `<h2 class="feature__title">${lines(a.title)}</h2>` +
-      `<p class="feature__sub">${rich(a.subtitle)}</p><time class="feature__date">${esc(fmtDate(a.date))}</time></div>` +
-      `${bylineHTML(a.editor)}</div></a>`
+      `<a class="ecard" href="${articleUrl(a.id)}">` +
+      `<div class="ecard__thumb">${media({ src: a.thumbnail, label: "썸네일", ratio: "1:1", cls: "ecard__media", alt: "" })}` +
+      `<span class="ecard__cat">${rich(cat(a.category).name)}</span></div>` +
+      `<h2 class="ecard__title">${oneLine(a.title)}</h2>` +
+      `<p class="ecard__sub">${rich(a.subtitle)}</p>` +
+      `<div class="ecard__foot"><time class="ecard__date">${esc(fmtDate(a.date))}</time>` +
+      `<span class="ecard__by" title="${esc(a.editor)}">${avatarHTML(a.editor)}<span class="sr">${esc(a.editor)}</span></span></div>` +
+      `</a>`
     );
   }
 
-  /* ---------- 4. 메인 피드 ---------- */
-  const panelColor = (n, override) => {
-    const panels = COLORS.panels && COLORS.panels.length ? COLORS.panels : ["#ceff3b"];
-    return override || panels[n % panels.length];
-  };
-  function blockShell(n, featureMarkup, cards, color, head) {
-    return (
-      `<section class="block${n % 2 ? " block--reverse" : ""}">` + featureMarkup +
-      `<div class="panel${isDark(color) ? " is-dark" : ""}" style="--panel:${esc(color)}">${head || ""}<div class="panel__grid">${cards}</div></div>` +
-      `</section>`
-    );
-  }
-  // 메인: 한 호(VOL) = 커버 + 코너 4칸
-  function buildIssues() {
-    const nos = [...new Set(ARTS.filter(hasIssue).map((a) => Number(a.issue)))].sort((x, y) => y - x);
-    return nos.map((no) => {
-      const list = ARTS.filter((a) => hasIssue(a) && Number(a.issue) === no).sort(byNewest);
-      const big = list.find((a) => a.featured) || null;
-      // 1) 코너 순서대로 같은 종류의 글을 먼저 채우고
-      const used = new Set(big ? [big] : []);
-      const slots = FEED.slots.map((t) => {
-        const art = list.find((a) => a.type === t && !used.has(a)) || null;
-        if (art) used.add(art);
-        return { type: t, article: art };
-      });
-      // 2) 그 종류의 글이 없는 칸은 그 호의 남은 글로 채워요 (예: 플레이리스트가 없는 호)
-      slots.forEach((sl) => {
-        if (sl.article) return;
-        const art = list.find((a) => !used.has(a)) || null;
-        if (art) { used.add(art); sl.article = art; }
-      });
-      return { no, big, slots };
-    });
-  }
-  function coverPlaceholder(no) {
-    return (
-      `<div class="feature feature--empty">${media({ label: `${vol(no)} 커버 자리` })}` +
-      `<div class="feature__info"><div class="feature__text"><p class="feature__cat">${vol(no)}</p>` +
-      `<p class="feature__title">커버가 들어갈 자리</p><p class="feature__sub">issue: ${no}, featured: true 인 글을 추가하면 채워져요.</p></div></div></div>`
-    );
-  }
-  function issueBlockHTML(iss, n) {
-    let cards = "";
-    iss.slots.forEach((sl) => {
-      if (sl.article) cards += pcardHTML(sl.article);
-      else if (FEED.showEmptySlots) cards += emptyCardHTML(sl.type, iss.no);
-    });
-    const title = issueTitle(iss.no);
-    const head = `<div class="panel__head"><span class="panel__vol">${vol(iss.no)}</span>${title ? `<span class="panel__issue">${rich(title)}</span>` : ""}</div>`;
-    const feat = iss.big ? featureHTML(iss.big) : coverPlaceholder(iss.no);
-    return blockShell(n, feat, cards, panelColor(n, iss.big && iss.big.color), head);
-  }
-  // 카테고리·코너 모아보기: 최신순으로 큰 사진 1 + 카드 4
-  function buildBlocks(list) {
-    const sorted = list.slice().sort(byNewest);
-    const feat = sorted.filter((a) => a.featured);
-    const rest = sorted.filter((a) => !a.featured);
-    const blocks = [];
-    while (feat.length || rest.length) blocks.push({ big: feat.shift() || rest.shift(), small: rest.splice(0, 4) });
-    return blocks;
-  }
-  function blockHTML(b, n) {
-    return blockShell(n, featureHTML(b.big), b.small.map(pcardHTML).join(""), panelColor(n, b.big.color), "");
-  }
-  function bannerHTML(n) {
-    const list = CFG.banners || [];
-    const b = list.length ? list[n % list.length] : { eyebrow: "BANNER", title: "가로 배너 자리", text: "config.js의 banners에 내용을 넣으면 여기에 보여요." };
-    return (
-      `<section class="banner">` +
-      `<div class="banner__text"><p class="banner__eyebrow">${rich(b.eyebrow || "")}</p><h2 class="banner__title">${lines(b.title || "")}</h2>` +
-      (b.text ? `<p class="banner__desc">${rich(b.text)}</p>` : "") +
-      (b.button && b.link ? `<a class="btn" href="${esc(b.link)}">${esc(b.button)}</a>` : "") + `</div>` +
-      media({ src: b.image, label: "배너 사진", ratio: "", cls: "banner__media" }) +
-      `</section>`
-    );
-  }
+  /* ---------- 4. 메인 목록 ---------- */
   const pageUrl = (p, c, t) => { const q = []; if (c) q.push(`cat=${encodeURIComponent(c)}`); if (t) q.push(`type=${encodeURIComponent(t)}`); if (p > 1) q.push(`page=${p}`); return `index.html${q.length ? "?" + q.join("&") : ""}`; };
   function pageNav(page, total, c, t) {
     let h = `<nav class="pagination" aria-label="페이지 이동">`;
@@ -316,30 +234,18 @@
     const c = params.get("cat") || "";
     const t = params.get("type") || "";
     const filtered = !!(c || t);
-    const per = Math.max(1, FEED.issuesPerPage || FEED.blocksPerPage || 3);
-    const every = Math.max(1, FEED.bannerEvery);
+    const per = Math.max(1, FEED.perPage || 12);
 
-    renderChrome(filtered ? "paper" : "photo", c);
+    renderChrome("paper", c);
     document.title = c ? `${cat(c).name} | ${SITE.name}` : t ? `${typeOf(t).name} | ${SITE.name}` : `${SITE.name} — 면 매거진`;
 
-    // 메인은 호(VOL) 단위, 카테고리·코너 페이지는 최신순
-    let units, render;
-    if (filtered) {
-      const list = ARTS.filter((a) => (!c || a.category === c) && (!t || a.type === t));
-      units = buildBlocks(list);
-      render = blockHTML;
-    } else {
-      units = buildIssues();
-      render = issueBlockHTML;
-    }
-    const total = Math.max(1, Math.ceil(units.length / per));
+    const list = ARTS.filter((a) => (!c || a.category === c) && (!t || a.type === t)).sort(byNewest);
+    const total = Math.max(1, Math.ceil(list.length / per));
     const page = Math.min(Math.max(1, parseInt(params.get("page"), 10) || 1), total);
-    const start = (page - 1) * per;
 
     let html = "";
     if (filtered) {
       const chip = (href, text, on) => `<a class="chip${on ? " is-active" : ""}" href="${href}">${esc(text)}</a>`;
-      const count = ARTS.filter((a) => (!c || a.category === c) && (!t || a.type === t)).length;
       const chips = c
         ? CATS.map((x) => chip(catUrl(x.id), x.name, x.id === c)).join("")
         : Object.keys(TYPES).map((x) => chip(typeUrl(x), typeOf(x).name, x === t)).join("");
@@ -347,16 +253,74 @@
         `<header class="cat-head"><p class="cat-head__eyebrow">${esc(c ? cat(c).en || "CATEGORY" : typeOf(t).en || "CORNER")}</p>` +
         `<h1 class="cat-head__title">${esc(c ? cat(c).name : typeOf(t).name)}<span class="dot">.</span></h1>` +
         `<div class="cat-head__row"><nav class="chips" aria-label="${c ? "카테고리" : "코너"}">${chip("index.html", "매거진 홈", false)}${chips}</nav>` +
-        `<span class="cat-head__count">${count} STORIES</span></div></header>`;
+        `<span class="cat-head__count">${list.length} STORIES</span></div></header>`;
+    } else {
+      const it = CFG.intro || {};
+      html += `<header class="masthead"><h1 class="masthead__title">${esc(it.title || SITE.name)}</h1><p class="masthead__sub">${rich(SITE.tagline || "")}</p></header>`;
     }
-    units.slice(start, start + per).forEach((u, i) => {
-      const n = start + i;
-      html += render(u, n);
-      if ((n + 1) % every === 0) html += bannerHTML(Math.floor(n / every));
-    });
-    if (!units.length) html += `<p class="empty">아직 글이 없어요.<br><a href="index.html">매거진 홈으로</a></p>`;
-    else html += pageNav(page, total, c, t);
+    if (list.length) html += `<div class="egrid">${list.slice((page - 1) * per, page * per).map(ecardHTML).join("")}</div>` + pageNav(page, total, c, t);
+    else html += `<p class="empty">아직 글이 없어요.<br><a href="index.html">매거진 홈으로</a></p>`;
     main.innerHTML = html;
+    if (!filtered && page === 1) runIntro();
+  }
+
+  /* 첫 화면 인트로 "Nok Nok, 노곡": 두드리면(클릭·스크롤) 똑, → 똑. → 문이 열려요. 한 번 보면 다음부터 생략 */
+  const INTRO_KEY = "nogok-intro-seen";
+  function runIntro() {
+    const it = CFG.intro || {};
+    if (it.show === false) return;
+    try { if (localStorage.getItem(INTRO_KEY) === "1") return; } catch (e) { /* 저장소를 못 쓰면 매번 보여요 */ }
+    const knocks = it.knocks || ["똑,", "똑."];
+    const door = it.image ? ` style="--door:url('${esc(it.image)}')"` : "";
+    document.body.insertAdjacentHTML("beforeend",
+      `<div class="intro" role="dialog" aria-modal="true" aria-label="${esc(it.title || "인트로")}">` +
+      `<div class="intro__door intro__door--l"><div class="intro__leaf"${door}></div></div>` +
+      `<div class="intro__door intro__door--r"><div class="intro__leaf"${door}></div></div>` +
+      `<button class="intro__knock" type="button"><span class="intro__title">${esc(it.title || "")}</span>` +
+      `<span class="intro__sub">${rich(it.sub || "")}</span><span class="intro__hint">클릭하거나 스크롤해서 문을 두드려 보세요</span></button>` +
+      `<p class="intro__knocks" aria-live="polite">${knocks.map((k) => `<span>${esc(k)}</span>`).join("")}</p>` +
+      `<button class="intro__skip" type="button">${esc(it.skip || "그냥 들어가기")} →</button></div>`);
+    const el = $(".intro");
+    if (it.image) { const ph = new Image(); ph.onload = () => el.classList.add("has-photo"); ph.src = it.image; }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const beat = reduce ? 0 : 480;
+    let started = false;
+    document.body.style.overflow = "hidden";
+
+    const finish = () => {
+      el.remove();
+      document.body.style.overflow = "";
+      ["wheel", "touchmove", "keydown"].forEach((ev) => window.removeEventListener(ev, onInput));
+    };
+    const open = () => {
+      try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) { /* 저장 못 해도 들어가기는 돼요 */ }
+      el.classList.add("is-open");
+      setTimeout(finish, reduce ? 0 : 1400);
+    };
+    const knock = () => {
+      if (started) return;
+      started = true;
+      el.classList.add("is-knocking");
+      $$(".intro__knocks span", el).forEach((sp, i) => setTimeout(() => {
+        sp.classList.add("is-on");
+        el.classList.remove("is-shake"); void el.offsetWidth; el.classList.add("is-shake");
+      }, beat * i));
+      setTimeout(open, beat * knocks.length + (reduce ? 0 : 260));
+    };
+    const onInput = (e) => {
+      if (e.type === "keydown") {
+        if (e.key === "Escape") { started = true; open(); }
+        else if (["ArrowDown", "PageDown"].includes(e.key)) knock();
+        return;
+      }
+      knock();
+    };
+    $(".intro__knock", el).addEventListener("click", knock);
+    $(".intro__skip", el).addEventListener("click", () => { started = true; open(); });
+    window.addEventListener("wheel", onInput, { passive: true });
+    window.addEventListener("touchmove", onInput, { passive: true });
+    window.addEventListener("keydown", onInput);
+    $(".intro__knock", el).focus({ preventScroll: true });
   }
 
   /* ---------- 5. 아티클 상세 ---------- */
@@ -474,6 +438,73 @@
       return b.text ? `<p>${para(b.text)}</p>` : "";
     }).join("");
   }
+  /* 새 본문 조각: 농부의 한마디 · 한 줄 요약 · 뒤집는 비교 카드 · 레시피 · 출처 · 면치기 · 투표 · 영상 · 그릇 쌓기 */
+  const BOWL = `<svg viewBox="0 0 64 34" aria-hidden="true"><path d="M8 6c6-4 12 2 18-2s12 2 18-2 10 2 12 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3 12h58c0 12-12 20-29 20S3 24 3 12z" fill="currentColor"/></svg>`;
+  const BLOCKS = {
+    farmer: (b) =>
+      `<figure class="b-farmer"><p class="b-farmer__label">농부의 한마디</p><blockquote><p>${para(b.text)}</p></blockquote>` +
+      (b.by ? `<figcaption>— ${rich(b.by)}</figcaption>` : "") + `</figure>`,
+    summary: (b) =>
+      `<section class="b-summary"><p class="b-summary__label">한 줄 요약</p><ol>${(b.lines || []).map((l) => `<li>${rich(l)}</li>`).join("")}</ol></section>`,
+    flip: (b) =>
+      `<section class="b-flip">${b.title ? `<h2 class="b-flip__title">${rich(b.title)}</h2>` : ""}<p class="b-flip__hint">카드를 눌러 뒤집어 보세요</p><div class="b-flip__cards">` +
+      (b.cards || []).map((c) =>
+        `<div class="flip" style="--tone:${esc(c.tone || "#8fa86a")}"><div class="flip__inner">` +
+        `<div class="flip__face flip__front">${media({ src: c.image, label: c.name, ratio: "1:1", cls: "flip__media", alt: "" })}` +
+        `<p class="flip__name">${rich(c.name)}</p>${c.en ? `<p class="flip__en">${esc(c.en)}</p>` : ""}</div>` +
+        `<div class="flip__face flip__back"><p class="flip__name">${rich(c.name)}</p><dl>` +
+        (c.rows || []).map((r) => `<div><dt>${esc(r.label)}</dt><dd>${rich(r.text)}</dd></div>`).join("") + `</dl></div></div>` +
+        `<button class="flip__toggle" type="button" aria-pressed="false">${esc(String(c.name || ""))} 뒤집어 보기</button></div>`).join("") +
+      `</div></section>`,
+    recipe: (b) =>
+      `<section class="b-recipe"><div class="b-recipe__head"><p class="b-recipe__label">RECIPE</p><h2 class="b-recipe__title">${rich(b.title || "")}</h2>` +
+      (b.serves ? `<span class="b-recipe__serves">${rich(b.serves)}</span>` : "") + `</div>` +
+      `<div class="b-recipe__grid"><div><h3>재료</h3><ul class="b-recipe__ing">${(b.ingredients || []).map((x) => `<li>${rich(x)}</li>`).join("")}</ul></div>` +
+      `<div><h3>만드는 순서</h3><ol class="b-recipe__steps">${(b.steps || []).map((x) => `<li>${para(x)}</li>`).join("")}</ol></div></div>` +
+      ((b.tips || []).length ? `<div class="b-recipe__tip"><b>EDITOR'S TIP</b><ul>${b.tips.map((x) => `<li>${rich(x)}</li>`).join("")}</ul></div>` : "") +
+      (b.source ? `<p class="b-recipe__source">레시피 출처 · ${rich(b.source)}</p>` : "") + `</section>`,
+    sources: (b) =>
+      `<section class="b-sources"><p class="b-sources__label">출처</p><ul>${(b.items || []).map((x) => `<li>${rich(x)}</li>`).join("")}</ul></section>`,
+    stretch: (b) =>
+      `<div class="b-stretch" data-stretch aria-hidden="true"><span class="b-stretch__sticks"></span>` +
+      `<span class="b-stretch__strands">${"<i></i>".repeat(7)}</span><span class="b-stretch__bowl">${BOWL}</span>` +
+      (b.text ? `<p class="b-stretch__text">${lines(b.text)}</p>` : "") + `</div>`,
+    thirds: (b) => {
+      const labels = b.labels || ["입", "공중", "그릇"];
+      return (
+        `<figure class="b-thirds"><div class="b-thirds__frame">${media({ src: b.src, label: "면을 들어 올린 사진", ratio: "3:4", cls: "b-thirds__media", alt: b.caption || "" })}` +
+        `<ol class="b-thirds__marks">${labels.map((l) => `<li><span>${rich(l)} <b>1/3</b></span></li>`).join("")}</ol></div>` +
+        (b.caption ? `<figcaption>${rich(b.caption)}</figcaption>` : "") + `</figure>`
+      );
+    },
+    vote: (b) =>
+      `<section class="b-vote" data-vote="${esc(b.id || "vote")}"><h2 class="b-vote__q">${rich(b.question || "")}</h2><div class="b-vote__opts">` +
+      (b.options || []).map((o) => `<button class="b-vote__opt" type="button" aria-pressed="false" data-id="${esc(o.id)}" data-label="${esc(o.label)}" data-note="${esc(o.note || "")}">${rich(o.label)}</button>`).join("") +
+      `</div><p class="b-vote__result" aria-live="polite"></p><p class="b-vote__note">결과는 이 브라우저에만 저장돼요.</p></section>`,
+    youtube: (b) => {
+      const id = String((CFG.youtube || {})[b.key] || "").trim();
+      const frame = /^[\w-]{6,20}$/.test(id)
+        ? `<div class="b-video__frame"><iframe src="https://www.youtube.com/embed/${id}" title="${esc(b.caption || "YouTube 영상")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+        : `<div class="b-video__frame b-video__frame--empty"><b>유튜브 영상 자리 16:9</b><span>config.js → youtube.${esc(b.key || "")} 에 영상 ID를 넣어 주세요</span></div>`;
+      return `<figure class="b-video">${frame}${b.caption ? `<figcaption>${rich(b.caption)}</figcaption>` : ""}</figure>`;
+    },
+    stack: (b) => {
+      const unit = b.unit || "그릇";
+      const steps = b.steps || [];
+      const end = b.end;
+      return (
+        `<section class="b-stack" data-stack data-unit="${esc(unit)}" data-done="${esc(b.done || "")}">` +
+        `<div class="b-stack__stage"><div class="b-stack__bowls" aria-hidden="true">${steps.map(() => `<span class="b-stack__bowl">${BOWL}</span>`).join("")}</div>` +
+        `<p class="b-stack__count" aria-live="polite"></p></div>` +
+        `<ol class="b-stack__steps">${steps.map((st, i) =>
+          `<li class="b-stack__step"><span class="b-stack__no">${i + 1}${esc(unit)}</span><h3>${rich(st.title)}</h3><p>${para(st.text || "")}</p></li>`).join("")}</ol>` +
+        (end ? `<div class="b-stack__end"><h3>${rich(end.title || "")}</h3>${end.text ? `<p>${rich(end.text)}</p>` : ""}` +
+          (end.button && end.link ? `<a class="btn" href="${esc(end.link)}">${esc(end.button)}</a>` : "") + `</div>` : "") +
+        `</section>`
+      );
+    }
+  };
+
   // 인터랙티브 카드(formats.js)에 넘겨주는 도구
   const FXH = { esc, rich, para, lines, media, blocks: blocksHTML, product: (id) => PRODS.find((p) => p.id === id) || null };
 
@@ -497,6 +528,7 @@
       else if (b.type === "img") html += figureHTML(b);
       else if (b.type === "quote") html += `<blockquote class="b-quote"><p>${para(b.text)}</p>${b.by ? `<cite>${rich(b.by)}</cite>` : ""}</blockquote>`;
       else if (b.type === "player" && a.type === "playlist") { html += window.NoodlePlaylist ? NoodlePlaylist.html(b) : ""; playerDone = true; }
+      else if (BLOCKS[b.type]) html += BLOCKS[b.type](b, a);
       else if (b.text) html += `<p>${para(b.text)}</p>`;
       i++;
     }
@@ -547,7 +579,7 @@
 
     const prods = (a.products || []).map((pid) => PRODS.find((p) => p.id === pid)).filter(Boolean);
     const prodHTML = prods.length
-      ? `<section class="sec"><div class="sec__head"><div><p class="sec__eyebrow">이 글에 나온 한 그릇</p><h2 class="sec__title">TASTE SHOP<span class="dot">.</span></h2></div><a class="sec__note" href="shop.html">전체 보기</a></div>` +
+      ? `<section class="sec"><div class="sec__head"><div><p class="sec__eyebrow">${rich(a.productsTitle || "이 글에 나온 한 그릇")}</p><h2 class="sec__title">TASTE SHOP<span class="dot">.</span></h2></div><a class="sec__note" href="shop.html">전체 보기</a></div>` +
         `<div class="products">${prods.map((p) => productHTML(p, false)).join("")}</div></section>`
       : "";
     const score = (x) => (hasIssue(a) && Number(x.issue) === Number(a.issue) ? 4 : 0) + (x.category === a.category ? 2 : 0) + (x.type === a.type ? 1 : 0);
@@ -563,12 +595,73 @@
     initScrollers("[data-slider]", ".sl__track", ".slide", ".sl__btn", ".sl__count", "center");
     initScrollers(".ex", ".ex__wall", ".ex__work", ".ex__btn", ".ex__count", "start");
     initLightbox();
+    initBlocks();
     $$("[data-fx]").forEach((el) => {
       const f = FX[el.getAttribute("data-fx")];
       if (f && typeof f.mount === "function") { try { f.mount(el, a, FXH); } catch (e) { console.error("[노곡] 인터랙티브 카드 오류:", e); } }
     });
     const np = $(".np");
     if (np && window.NoodlePlaylist) NoodlePlaylist.mount(np, (a.tracks || []).map((t) => Object.assign({}, t)), { album: "NOODLE PLAYLIST", side: a.side || "SIDE A" });
+  }
+
+  /* 새 본문 조각 움직이기 */
+  function initBlocks() {
+    // 뒤집는 비교 카드
+    $$(".flip").forEach((card) => {
+      const btn = $(".flip__toggle", card);
+      btn.addEventListener("click", () => {
+        const on = card.classList.toggle("is-flipped");
+        btn.setAttribute("aria-pressed", String(on));
+      });
+    });
+    // 투표: 고른 것만 이 브라우저(localStorage)에 저장
+    $$("[data-vote]").forEach((box) => {
+      const key = "nogok-vote:" + box.getAttribute("data-vote");
+      const opts = $$(".b-vote__opt", box);
+      const result = $(".b-vote__result", box);
+      const show = (id) => {
+        const pick = opts.find((o) => o.getAttribute("data-id") === id);
+        opts.forEach((o) => o.setAttribute("aria-pressed", String(o === pick)));
+        result.textContent = pick ? `당신은 '${pick.getAttribute("data-label")}'! ${pick.getAttribute("data-note")}`.trim() : "";
+      };
+      let saved = null;
+      try { saved = localStorage.getItem(key); } catch (e) { /* 저장소를 못 쓰면 이번만 보여요 */ }
+      show(saved);
+      opts.forEach((o) => o.addEventListener("click", () => {
+        const id = o.getAttribute("data-id");
+        try { localStorage.setItem(key, id); } catch (e) { /* 저장 못 해도 화면에는 보여요 */ }
+        show(id);
+      }));
+    });
+    // 스크롤에 맞춰 면이 늘어나고, 그릇이 쌓여요
+    const stretches = $$("[data-stretch]");
+    const stacks = $$("[data-stack]");
+    if (!stretches.length && !stacks.length) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const update = () => {
+      const vh = window.innerHeight;
+      stretches.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const p = reduce ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.4 + r.height)));
+        el.style.setProperty("--p", p.toFixed(3));
+      });
+      stacks.forEach((el) => {
+        const steps = $$(".b-stack__step", el);
+        const n = steps.filter((st) => st.getBoundingClientRect().top < vh * 0.6).length;
+        $$(".b-stack__bowl", el).forEach((bw, i) => bw.classList.toggle("is-on", i < n));
+        steps.forEach((st, i) => st.classList.toggle("is-on", i < n));
+        const unit = el.getAttribute("data-unit");
+        const done = el.getAttribute("data-done");
+        const trail = Array.from({ length: n }, (_, i) => `${i + 1}${unit}…`).join(" ");
+        const text = n ? `${trail}${done ? ` ${done}` : ""}` : `0${unit}`;
+        const out = $(".b-stack__count", el);
+        if (out.textContent !== text) out.textContent = text;
+      });
+    };
+    let raf = 0;
+    window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   /* 좌우로 넘기는 영역 (팜플렛 · 전시) */
@@ -673,13 +766,9 @@
       if (nums(a.date).length < 3) warns.push(`${who}: 날짜를 "2026. 12. 01" 형식으로 써 주세요.`);
       (a.products || []).forEach((pid) => { if (!PRODS.some((p) => p.id === pid)) warns.push(`${who}: 제품 id "${pid}"이(가) products.js에 없어요.`); });
       if (a.type === "playlist" && !(a.tracks || []).length) warns.push(`${who}: playlist 글에 tracks(곡 목록)가 없어요.`);
-      if (!hasIssue(a)) warns.push(`${who}: issue(호) 번호가 없어서 메인에는 안 나와요. (카테고리·코너 페이지에는 나와요)`);
-    });
-    buildIssues().forEach((iss) => {
-      const inIssue = ARTS.filter((a) => hasIssue(a) && Number(a.issue) === iss.no);
-      if (inIssue.filter((a) => a.featured).length > 1) warns.push(`${vol(iss.no)}: featured(커버)가 2개 이상이에요. 최신 글 하나만 커버로 나와요.`);
-      const shown = 1 + iss.slots.filter((sl) => sl.article).length;
-      if (inIssue.length > shown) warns.push(`${vol(iss.no)}: 글이 ${inIssue.length}개라 ${inIssue.length - shown}개는 메인 칸에 못 들어가요. (커버 1 + 코너 ${FEED.slots.length}칸)`);
+      (a.body || []).forEach((b) => {
+        if (b && b.type === "youtube" && !(CFG.youtube || {}).hasOwnProperty(b.key)) warns.push(`${who}: 영상 key "${b.key}"이(가) config.js youtube에 없어요.`);
+      });
     });
     if (!warns.length) return;
     console.warn("[노곡 매거진 데이터 점검]\n" + warns.join("\n"));

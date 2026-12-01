@@ -4,9 +4,9 @@
    여기서 바꾸는 것
    1) 카테고리 이름  → 메뉴 · 카드 라벨 · 카테고리 페이지에 한 번에 반영
    2) 에디터 프로필 사진
-   3) 색 패널 색 (메인 블록, 상세 페이지)
-   4) 매거진 호(VOL) 구성과 카드 4칸 순서
-   5) 가로 배너, 푸터, ABOUT 글
+   3) 상세 페이지 색 패널 색
+   4) 첫 화면 인트로 (Nok Nok, 노곡)와 메인 목록
+   5) 유튜브 영상, 푸터, ABOUT 글
 
    ⚠️ 글자는 "큰따옴표" 안에, 항목 끝에는 쉼표(,)
    ⚠️ [입력 필요] / [확인 필요] 는 화면에 형광펜으로 보여요. 채우면 사라집니다.
@@ -35,15 +35,16 @@ const CONFIG = {
     copyright: "© 2026 NOGOK FARM. All rights reserved."
   },
 
-  /* ---------- 2. 카테고리 (4개) ----------
+  /* ---------- 2. 카테고리 (5개) ----------
      id   : 아티클의 category 칸에 적는 번호표. 바꾸지 마세요.
-     name : 화면에 보이는 이름. 이것만 바꾸면 돼요.
-     en   : 카테고리 페이지 큰 제목 위에 작게 나오는 영문            */
+     name : 화면에 보이는 이름 (카드 썸네일 왼쪽 아래 흰 글씨). 이것만 바꾸면 돼요.
+     en   : 메뉴·카테고리 페이지에 작게 나오는 설명                    */
   categories: [
-    { id: "cat1", name: "재료의 발견", en: "INGREDIENT" },
-    { id: "cat2", name: "밭의 기록", en: "FARM NOTE" },
-    { id: "cat3", name: "식탁의 취향", en: "ON THE TABLE" },
-    { id: "cat4", name: "노곡 라운지", en: "NOGOK LOUNGE" }
+    { id: "noknok", name: "NOK NOK", en: "농가 이야기" },
+    { id: "recipe", name: "RECIPE", en: "레시피" },
+    { id: "wellbeing", name: "WELLBEING", en: "웰빙" },
+    { id: "namul", name: "NAMUL", en: "나물" },
+    { id: "food", name: "FOOD", en: "먹는 이야기" }
   ],
 
   /* ---------- 3. 에디터 ----------
@@ -55,12 +56,14 @@ const CONFIG = {
   },
 
   /* ---------- 4. 색 ----------
-     panels   : 메인 블록 오른쪽(또는 왼쪽) 색 패널. 블록마다 순서대로 돌아가요.
-     types    : 상세 페이지 오른쪽 패널의 기본 색 (아티클에 color를 적으면 그 색이 우선)  */
+     panels   : 상세 페이지 아래 MORE STORIES 바탕색 (첫 번째 색)
+     types    : 상세 페이지 오른쪽 패널의 기본 색 (아티클에 color를 적으면 그 색이 우선)
+     메인 목록 바탕의 형광 연두는 css/style.css 맨 위 --sprout 에서 바꿔요.        */
   colors: {
     panels: ["#ceff3b", "#d2d5cc"],
     types: {
       origin: "#ceff3b",
+      story: "#b4e04c",
       legacy: "#d2d5cc",
       playlist: "#ceff3b",
       artwork: "#171916",
@@ -77,11 +80,11 @@ const CONFIG = {
     }
   },
 
-  /* ---------- 5. 매거진 구성 ----------
-     메인 블록 1개 = 매거진 1호(VOL).
-     왼쪽(또는 오른쪽) 큰 사진 = 그 호의 커버 (featured: true인 글, 종류 상관없음)
-     색 패널 카드 4칸 = 아래 slots 순서대로 고정된 4개 코너                       */
+  /* ---------- 5. 글 종류 ----------
+     아티클의 type 칸. 상세 페이지 본문 모양이 type에 따라 바뀌어요.
+     메뉴의 CORNER에서 종류별로 모아 볼 수 있어요.                          */
   types: {
+    story:    { name: "노곡 스토리",      en: "NOGOK STORY" },  // 일반 읽을거리 (새 본문 조각을 자유롭게 섞어 써요)
     origin:   { name: "면의 유래",        en: "NOODLE ORIGIN" },
     playlist: { name: "누들 플레이리스트", en: "NOODLE PLAYLIST" },
     legacy:   { name: "면 레거시",        en: "NOODLE LEGACY" },
@@ -99,39 +102,31 @@ const CONFIG = {
     dial:     { name: "계절 다이얼",      en: "SEASON DIAL" }      // 돌려 보는 1년 달력
   },
 
+  /* 메인 목록: 2열 카드(오른쪽 열은 아래로 내려서 지그재그), 모바일은 1열. 최신 글이 맨 위 */
   feed: {
-    slots: ["origin", "playlist", "legacy", "artwork"], // 카드 4칸의 순서 (왼쪽 위 → 오른쪽 위 → 왼쪽 아래 → 오른쪽 아래). 그 종류 글이 없으면 그 호의 남은 글로 채워요
-    issuesPerPage: 3,      // 한 페이지에 몇 호(블록)까지
-    bannerEvery: 2,        // 몇 호마다 가로 배너
-    showEmptySlots: true   // 그 호에 글이 모자라 빈 칸을 "○○ 자리"로 표시 (오픈 전 false 추천)
+    perPage: 12            // 한 페이지에 카드 몇 개까지
   },
 
-  /* 호마다 붙는 제목 (no = 아티클의 issue 번호). 없어도 동작해요. */
-  issues: [
-    { no: 3, title: "삼척 누들 로드" },
-    { no: 2, title: "오늘의 메뉴는, 시원한 취향" },
-    { no: 1, title: "산나물, 냉면을 만나다" }
-  ],
+  /* ---------- 6. 첫 화면 인트로 "Nok Nok, 노곡" ----------
+     처음 온 사람에게만 보여요. 한 번 들어가면(또는 "그냥 들어가기") 다음부터는 바로 목록이 나와요.
+     image : 닫힌 시골집 나무 대문(또는 한옥 문살) 사진. 가로로 긴 사진(1920 × 1080) 추천.
+             가운데를 기준으로 좌우 반씩 문짝이 돼요. 사진이 없으면 나무 문살 그림이 대신 나와요.   */
+  intro: {
+    show: true,
+    title: "Nok Nok, 노곡",
+    sub: "똑똑, 산나물 마을의 문을 두드려 보세요.",
+    knocks: ["똑,", "똑."],
+    image: "images/intro-door.jpg",
+    skip: "그냥 들어가기"
+  },
 
-  /* ---------- 6. 가로 배너 (블록 2개마다 순서대로) ---------- */
-  banners: [
-    {
-      eyebrow: "FROM THE FARM. FOR YOUR TASTE.",
-      title: "촌에서 왔지만,\n취향은 꽤 쿨해. ✳",
-      text: "좋아하는 맛 하나쯤, 냉장고에 있어도 좋잖아요.",
-      button: "TASTE SHOP 가기",
-      link: "shop.html",
-      image: "images/articles/seungma.jpg"
-    },
-    {
-      eyebrow: "NOODLE PLAYLIST",
-      title: "면 삶는 4분,\n그 사이에 틀어두세요.",
-      text: "노곡을 위해 만든 오리지널 사운드트랙 여덟 곡",
-      button: "플레이리스트 듣기",
-      link: "article.html?id=noodle-playlist",
-      image: "images/articles/hero.jpg"
-    }
-  ],
+  /* ---------- 유튜브 영상 ----------
+     아티클 본문의 { type: "youtube", key: "mukbang" } 자리에 들어갈 영상 ID.
+     영상 주소 https://www.youtube.com/watch?v=abc123XYZ 에서 v= 뒤의 abc123XYZ 만 적어요.
+     비워 두면 "영상 자리"로 보여요. ⚠️ 영상 주인이 퍼가기를 허용한 영상만 넣으세요.   */
+  youtube: {
+    mukbang: "Xq9zE4BW5N4"   // 떵개떵 — 시원하고 매콤한 불냉면과 고기왕만두 먹방
+  },
 
   /* ---------- 7. 푸터 맺음말 ---------- */
   closing: {
